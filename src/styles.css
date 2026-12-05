@@ -158,7 +158,19 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 
 .contact label:not([hidden]) { display: grid; gap: 6px; font-size: 13px; font-weight: 650; margin-bottom: 16px; }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.contact input:not([type=hidden]), .contact textarea { width: 100%; min-width: 0; min-height: 43px; padding: 9px 11px; background: #1e251e; color: var(--paper); border: 1px solid #6b6e5a; }
+.contact input:not([type=hidden]),
+.contact textarea,
+.contact select {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 9px 11px;
+  background: #1e251e;
+  color: var(--paper);
+  border: 1px solid #6b6e5a;
+  font-family: inherit;
+  font-size: 16px;
+}
 .contact textarea { resize: vertical; }
 .contact p.form-status { min-height: 1.6em; margin-top: 11px; font-size: 14px; }
 .footer { background: var(--dark); color: var(--paper); }
@@ -204,3 +216,93 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
   :root { scroll-behavior: auto; }
   .roadbook *, .roadbook *::before, .roadbook *::after { transition: none !important; }
 }
+
+/* =====================================
+   CUSTOM 01 — CORRESPONDANCE
+   ===================================== */
+
+/* Menu déroulant */
+
+.contact select {
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.contact select option {
+  background: #1e251e;
+  color: var(--paper);
+}
+
+/* Lisibilité des textes indicatifs */
+
+.contact input::placeholder,
+.contact textarea::placeholder {
+  color: #a4a698;
+  font-weight: 400;
+}
+
+/* Mise en évidence du champ actif */
+
+.contact input:focus-visible,
+.contact textarea:focus-visible,
+.contact select:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+  border-color: var(--gold);
+}
+
+/* Indication des champs obligatoires */
+
+.contact p.form-required {
+  margin: 0 0 16px;
+  font-size: 12px;
+}
+
+/* Message de confirmation */
+
+.contact p.form-status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+/* Contact direct par email */
+
+.contact-direct {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #6b6e5a;
+}
+
+.contact .contact-direct p {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.contact-direct a {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.contact-direct a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Optimisation sur smartphone */
+
+@media (max-width: 640px) {
+
+  .contact .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact .button {
+    width: 100%;
+  }
+
+}
+
+/* FIN CUSTOM 01 — CORRESPONDANCE */
