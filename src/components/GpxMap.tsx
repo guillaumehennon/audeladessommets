@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import 'leaflet/dist/leaflet.css'
 
 export default function GpxMap({ file }: { file: string }) {
