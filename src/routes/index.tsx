@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { equipment, films, imageUrl, pictures, sections, tracks } from '@/lib/roadbook'
 import { siteName } from '@/lib/site'
+import GpxMap from '@/components/GpxMap'
 
 export const Route = createFileRoute('/')({ component: Roadbook })
 
@@ -155,16 +156,82 @@ function Roadbook() {
         </div>
       </section>
 
-      <section className="frame section-pad" id="traces" aria-labelledby="tracks-title">
-        <SectionLabel>05 / Cartes & itinéraires</SectionLabel>
-        <div className="section-heading"><h2 id="tracks-title">Suivre la <em>trace.</em></h2><p>Deux fichiers de démonstration pour tester l’import GPX. Les tracés sont fictifs : ne pas les utiliser pour naviguer.</p></div>
-        <div className="tracks-grid">
-          {tracks.map((track) => <article className="track-card" key={track.file}>
-            <div className="track-art" aria-hidden="true"><svg viewBox="0 0 320 135" fill="none"><path d={track.path} stroke="currentColor" strokeWidth="2.5" strokeDasharray="4 5" strokeLinecap="round" /><circle cx="22" cy="112" r="5" fill="currentColor" /><circle cx={track.end[0]} cy={track.end[1]} r="5" fill="currentColor" /></svg></div>
-            <div className="track-copy"><p className="micro">{track.detail}</p><h3>{track.title}</h3><a className="text-link" href={`/gpx/${track.file}.gpx`} download>Télécharger le GPX <Icon name="download" /></a></div>
-          </article>)}
+     
+<section
+  className="frame section-pad"
+  id="traces"
+  aria-labelledby="tracks-title"
+>
+  <SectionLabel>05 / Cartes & itinéraires</SectionLabel>
+
+  <div className="section-heading">
+    <h2 id="tracks-title">
+      Suivre la <em>trace.</em>
+    </h2>
+    <p>
+      Explorez mes itinéraires de randonnée et de trekking,
+      découvrez les parcours et téléchargez mes traces GPX.
+    </p>
+  </div>
+
+  <div className="tracks-grid">
+    {tracks.map((track) => (
+      <article className="track-card" key={track.file}>
+
+        <div className="track-copy">
+
+          <p className="micro">{track.detail}</p>
+
+          <h3>{track.title}</h3>
+
+          <div className="track-stats">
+
+            <div className="track-stat">
+              <strong>{track.distance}</strong>
+              <span>Distance</span>
+            </div>
+
+            <div className="track-stat">
+              <strong>{track.elevation}</strong>
+              <span>Dénivelé positif</span>
+            </div>
+
+            <div className="track-stat">
+              <strong>{track.duration}</strong>
+              <span>Durée</span>
+            </div>
+
+          </div>
+
+          <p className="track-description">
+            {track.description}
+          </p>
+
+          <GpxMap file={`/gpx/${track.file}.geojson`} />
+
+          <a
+            className="text-link track-download"
+            href={`/gpx/${track.file}.gpx`}
+            download
+          >
+            Télécharger le GPX
+            <Icon name="download" />
+          </a>
+
         </div>
-      </section>
+
+      </article>
+    ))}
+  </div>
+
+  <p className="track-disclaimer">
+    Les traces GPX sont fournies à titre indicatif.
+    Vérifiez les conditions météorologiques, l'état des
+    sentiers et votre équipement avant chaque départ.
+  </p>
+
+</section>
+
 
       <section className="contact section-pad" id="contact" aria-labelledby="contact-title">
         <div className="frame contact-layout">
