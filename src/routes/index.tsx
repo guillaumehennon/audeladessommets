@@ -82,7 +82,7 @@ function Roadbook() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <img className="hero-image" src={imageUrl('guillaume-hennon-accompagnateur-montagne', 1376)} srcSet={`${imageUrl('guillaume-hennon-accompagnateur-montagne', 800)} 800w, ${imageUrl('hero', 1120)} 1120w, ${imageUrl('guillaume-hennon-accompagnateur-montagne', 1376)} 1376w`} sizes="(max-width: 640px) 1030px, 100vw" alt="" fetchPriority="high" />
+        <img className="hero-image" src={imageUrl('guillaume-hennon-accompagnateur-montagne', 1376)} srcSet={`${imageUrl('guillaume-hennon-accompagnateur-montagne', 800)} 800w, ${imageUrl('guillaume-hennon-accompagnateur-montagne', 1120)} 1120w, ${imageUrl('guillaume-hennon-accompagnateur-montagne', 1376)} 1376w`} sizes="(max-width: 640px) 1030px, 100vw" alt="" fetchPriority="high" />
         <div className="frame hero-inner">
           <div className="hero-copy">
             <SectionLabel>Carnet de route sauvage</SectionLabel>
