@@ -174,11 +174,59 @@ function Roadbook() {
               <legend className="sr-only">Coordonnées et message</legend>
               <input type="hidden" name="form-name" value="contact" />
               <label hidden>Ne pas remplir <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
-              <div className="form-row"><label>Votre nom<input name="name" autoComplete="name" maxLength={100} required /></label><label>Votre e-mail<input name="email" type="email" autoComplete="email" maxLength={254} required /></label></div>
-              <label>Votre message<textarea name="message" rows={4} maxLength={3000} required /></label>
+              <div className="form-row"><label>Votre nom *<input name="name" autoComplete="name" maxLength={100} required /></label><label>Votre e-mail *<input name="email" type="email" autoComplete="email" maxLength={254} required /></label></div>
+              <label>
+  Brand / Company (facultatif)
+  <input
+    name="company"
+    type="text"
+    autoComplete="organization"
+    maxLength={150}
+    placeholder="Nom de votre marque ou entreprise"
+  />
+</label>
+
+<label>
+  Type de requête *
+  <select name="request-type" defaultValue="" required>
+    <option value="" disabled>
+      Sélectionnez un sujet
+    </option>
+    <option value="Collaboration">
+      Collaboration
+    </option>
+    <option value="Product review">
+      Product review
+    </option>
+    <option value="Sponsorship / Brand deal">
+      Sponsorship / Brand deal
+    </option>
+    <option value="Autre sujet">
+      Autre sujet
+    </option>
+  </select>
+</label>
+<label>
+  Votre message *
+  <textarea
+    name="message"
+    rows={4}
+    maxLength={3000}
+    placeholder="Parlez-moi de votre projet…"
+    required
+  />
+</label>
+
+<p className="form-required">* Champs obligatoires</p>
               <button className="button button-gold" type="submit" disabled={formState === 'pending'}>{formState === 'pending' ? 'Envoi en cours…' : 'Envoyer le message'} <Icon name="arrow" /></button>
             </fieldset>
             <p className="form-status" role="status">{formState === 'sent' ? 'Merci, votre message a bien été envoyé.' : formState === 'error' ? 'Le message n’a pas pu être envoyé. Réessayez dans un instant.' : ''}</p>
+            <div className="contact-direct">
+  <p>Pour me contacter directement par email :</p>
+  <a href="mailto:guillaume.hennon@gmail.com">
+    guillaume.hennon@gmail.com
+  </a>
+</div>
           </form>
         </div>
       </section>
