@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Hors Bitume" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Les détours de la vallée — démonstration</name><desc>Coordonnées fictives ; ne pas utiliser pour naviguer.</desc></metadata>
+  <trk>
+    <name>Les détours de la vallée — démonstration</name>
+    <desc>Exemple technique GPX en boucle. Ne correspond à aucun sentier.</desc>
+    <trkseg>
+      <trkpt lat="0.1010" lon="-25.2000"><ele>480</ele></trkpt>
+      <trkpt lat="0.1040" lon="-25.1990"><ele>491</ele></trkpt>
+      <trkpt lat="0.1057" lon="-25.1950"><ele>507</ele></trkpt>
+      <trkpt lat="0.1031" lon="-25.1910"><ele>502</ele></trkpt>
+      <trkpt lat="0.1002" lon="-25.1927"><ele>488</ele></trkpt>
+      <trkpt lat="0.0991" lon="-25.1966"><ele>475</ele></trkpt>
+      <trkpt lat="0.1010" lon="-25.2000"><ele>480</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

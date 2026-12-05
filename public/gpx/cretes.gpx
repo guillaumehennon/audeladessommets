@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Hors Bitume" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Au fil des crêtes — démonstration</name><desc>Coordonnées fictives ; ne pas utiliser pour naviguer.</desc></metadata>
+  <trk>
+    <name>Au fil des crêtes — démonstration</name>
+    <desc>Exemple technique GPX. Ne correspond à aucun sentier.</desc>
+    <trkseg>
+      <trkpt lat="0.1010" lon="-25.1000"><ele>1000</ele></trkpt>
+      <trkpt lat="0.1032" lon="-25.0969"><ele>1050</ele></trkpt>
+      <trkpt lat="0.1048" lon="-25.0937"><ele>1100</ele></trkpt>
+      <trkpt lat="0.1080" lon="-25.0905"><ele>1180</ele></trkpt>
+      <trkpt lat="0.1095" lon="-25.0873"><ele>1170</ele></trkpt>
+      <trkpt lat="0.1130" lon="-25.0841"><ele>1250</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
