@@ -1,6 +1,6 @@
-# Hors Bitume
+# Au-delà des sommets
 
-Hors Bitume est un carnet de route en français dédié à la vie en van : présentation, films, galerie, matériel, fichiers GPX et contact. La vitrine utilise React, TanStack Start et Vite. Netlify redimensionne les images et recueille les messages via Netlify Forms.
+Au-delà des sommets est un carnet de bords en français dédié à la photos et à la randos. Guillaume partage ses aventures sauvages depuis son crafter II aménagé pour l'occasion : présentation, films, galerie, matériel, fichiers GPX et contact. La vitrine utilise React, TanStack Start et Vite. Netlify redimensionne les images et recueille les messages via Netlify Forms.
 
 ## Démarrage local
 
