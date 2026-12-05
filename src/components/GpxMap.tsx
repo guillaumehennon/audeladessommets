@@ -16,6 +16,10 @@ export default function GpxMap({ file }: { file: string }) {
     let cancelled = false
     setReady(false)
     setStatus('Chargement de la carte…')
+    const timeout = window.setTimeout(() => {
+      controller.abort()
+      if (!cancelled) setStatus('Chargement trop long. Fermez puis rouvrez la carte.')
+    }, 15000)
 
     async function load() {
       try {
@@ -23,7 +27,7 @@ export default function GpxMap({ file }: { file: string }) {
         const response = await fetch(file, { signal: controller.signal })
         if (!response.ok) throw new Error('Trace indisponible')
         const data = await response.json()
-        if (cancelled) return
+        if (cancelled || controller.signal.aborted) return
         map = L.map(element, { scrollWheelZoom: false })
         const standard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
@@ -34,12 +38,13 @@ export default function GpxMap({ file }: { file: string }) {
           maxZoom: 19,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>)',
         })
-        L.control.layers({ Standard: standard, Topographique: topo }, undefined, {
-          position: 'topright',
-        }).addTo(map)
         const trace = L.geoJSON(data, { style: { color: '#795422', weight: 4, opacity: 1 } }).addTo(map)
         const bounds = trace.getBounds()
         if (!bounds.isValid()) throw new Error('Trace vide')
+        map.fitBounds(bounds, { padding: [20, 20], maxZoom: 15 })
+        L.control.layers({ Standard: standard, Topographique: topo }, undefined, {
+          position: 'topright',
+        }).addTo(map)
         const points: import('leaflet').LatLng[] = []
         trace.eachLayer((layer) => {
           if (layer instanceof L.Polyline && !(layer instanceof L.Polygon)) {
@@ -62,22 +67,28 @@ export default function GpxMap({ file }: { file: string }) {
         recenter.current()
         setReady(true)
         setStatus('')
-      } catch {
+      } catch (error) {
         if (!cancelled) {
-          map?.remove()
+          console.error('GpxMap:', error)
+          try { map?.remove() } catch (cleanupError) {
+            console.error('GpxMap cleanup:', cleanupError)
+          }
           map = undefined
           recenter.current = null
           setReady(false)
-          setStatus('Carte indisponible. Vous pouvez télécharger la trace GPX.')
+          setStatus(controller.signal.aborted ? 'Chargement trop long. Fermez puis rouvrez la carte.' : 'Carte indisponible. Vous pouvez télécharger la trace GPX.')
         }
+      } finally {
+        window.clearTimeout(timeout)
       }
     }
     void load()
     return () => {
       cancelled = true
       recenter.current = null
+      window.clearTimeout(timeout)
       controller.abort()
-      map?.remove()
+      try { map?.remove() } catch (error) { console.error('GpxMap cleanup:', error) }
     }
   }, [open, file])
 
