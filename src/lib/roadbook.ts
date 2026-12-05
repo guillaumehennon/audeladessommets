@@ -24,8 +24,15 @@ export const equipment = [
 ] as const
 
 export const tracks = [
-  { file: 'cretes', title: 'Au fil des crêtes', detail: 'Exemple 01 · Profil vallonné', path: 'M22 112 Q48 112 67 92 T116 83 T154 57 T201 45 Q232 29 262 45 Q277 52 295 22', end: [295, 22] },
-  { file: 'vallee', title: 'Les détours de la vallée', detail: 'Exemple 02 · Boucle', path: 'M22 112 C53 99 50 78 84 77 S109 35 158 36 S193 51 246 38 S297 64 280 92 S220 114 171 102 S93 104 67 114 Q37 124 22 112', end: [22, 112] },
+  {
+    file: 'tour-du-mont-blanc',
+    title: 'Tour du Mont-Blanc',
+    detail: 'Trekking · France · Italie · Suisse',
+    distance: '167 km',
+    elevation: '8 700 m+',
+    duration: '7 jours',
+    description: 'Une itinérance automnale en autonomie entre bivouacs, refuges et grands espaces alpins.',
+  },
 ] as const
 
 export function imageUrl(file: string, width: number) {
