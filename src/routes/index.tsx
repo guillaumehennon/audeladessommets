@@ -82,7 +82,7 @@ function Roadbook() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <img className="hero-image" src={imageUrl('guillaume-hennon-accompagnateur-montagne', 1376)} srcSet={`${imageUrl('guillaume-hennon-accompagnateur-montagne', 800)} 800w, ${imageUrl('guillaume-hennon-accompagnateur-montagne', 1120)} 1120w, ${imageUrl('guillaume-hennon-accompagnateur-montagne', 1376)} 1376w`} sizes="(max-width: 640px) 1030px, 100vw" alt="" fetchPriority="high" />
+        <img className="hero-image" src={imageUrl('automnale-sentier', 1376)} srcSet={`${imageUrl('automnale-sentier', 800)} 800w, ${imageUrl('automnale-sentier', 1120)} 1120w, ${imageUrl('automnale-sentier', 1376)} 1376w`} sizes="(max-width: 640px) 1030px, 100vw" alt="" fetchPriority="high" />
         <div className="frame hero-inner">
           <div className="hero-copy">
             <SectionLabel>Carnet de route sauvage</SectionLabel>
@@ -101,12 +101,12 @@ function Roadbook() {
         <div>
           <SectionLabel>01 / About me</SectionLabel>
           <h2 id="about-title">L’appel des<br /><em>montagnes.</em></h2>
-          <p>Au-delà des sommets c'est un un carnet consacré à ma vie en montagne. A bord de mon Crafter II aménagé par mes soins, je voyage au grè de mes envies d'aventures sauvages. Ici je partage des vidéos, des photos ainsi que mes traces GPX et mon matériel.</p>
-          <p>Au fil des pages : je partage des films courts, des paysages, mon matériel et des fichiers GPX à explorer.</p>
+          <p>Au-delà des sommets c'est un carnet consacré à ma vie en montagne. A bord de mon Crafter II aménagé par mes soins, je voyage au grè de mes envies d'aventures sauvages.</p>
+          <p>Au fil des pages : je partage des vidéos, des photos ainsi que mon matériel et des traces GPX à explorer.</p>
           <Link className="text-link" to="/posts/$slug" params={{ slug: 'premier-depart' }}>Préparer un premier départ <Icon name="arrow" /></Link>
         </div>
         <figure className="about-image">
-          <img loading="lazy" src={imageUrl('van', 840)} alt={pictures[1].alt} />
+          <img loading="lazy" src={imageUrl('guillaume-hennon-accompagnateur-montagne', 840)} alt={pictures[1].alt} />
           <figcaption><Icon name="mountain" /> Partir léger, rester curieux.</figcaption>
         </figure>
       </section>
@@ -168,7 +168,7 @@ function Roadbook() {
 
       <section className="contact section-pad" id="contact" aria-labelledby="contact-title">
         <div className="frame contact-layout">
-          <div><SectionLabel>06 / Correspondance</SectionLabel><h2 id="contact-title">On se croise<br /><em>en chemin ?</em></h2><p>Un itinéraire à partager, une idée de collaboration ou simplement un bonjour ? Laissez un mot.</p></div>
+          <div><SectionLabel>06 / Correspondance</SectionLabel><h2 id="contact-title">On se croise<br /><em>en chemin ?</em></h2><p>Un itinéraire à partager, une idée de collaboration. Je travaille avec des marques d'équipement outdoor, vanlife et de technologie. Laissez-moi un mot.</p></div>
           <form name="contact" method="post" action="/__forms.html" onSubmit={submitContact} onChange={() => { if (formState !== 'pending') setFormState('idle') }}>
             <fieldset disabled={formState === 'pending'}>
               <legend className="sr-only">Coordonnées et message</legend>
@@ -183,7 +183,7 @@ function Roadbook() {
         </div>
       </section>
 
-      <footer className="footer" role="contentinfo"><div className="frame footer-inner"><Brand /><p>Un carnet de route, loin des grands axes.</p><a href="#accueil" className="text-link">Retour en haut <Icon name="up" /></a></div></footer>
+      <footer className="footer" role="contentinfo"><div className="frame footer-inner"><Brand /><p>© 2027 Guillaume Hennon - Randos et photos.</p><a href="#accueil" className="text-link">Retour en haut <Icon name="up" /></a></div></footer>
 
       <dialog ref={dialog} className="media-dialog" aria-labelledby="dialog-title" onClose={() => setMedia(null)}>
         <div className="dialog-inner">
