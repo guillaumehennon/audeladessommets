@@ -306,3 +306,106 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 }
 
 /* FIN CUSTOM 01 — CORRESPONDANCE */
+
+
+/* =====================================
+   CUSTOM 02 — CARTES & ITINERAIRES
+   ===================================== */
+
+/* Statistiques de randonnée */
+
+.track-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-block: 18px;
+  margin-block: 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.track-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-stat strong {
+  font-family: var(--display);
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 570;
+  color: var(--ochre);
+  line-height: 1.2;
+}
+
+.track-stat span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Description */
+
+.track-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-block: 16px;
+}
+
+/* Carte interactive Leaflet */
+
+.gpx-map-panel {
+  margin-block: 20px;
+}
+
+.gpx-map {
+  width: 100%;
+  height: 380px;
+  margin-top: 15px;
+  border: 1px solid var(--line);
+  background: var(--sand);
+  isolation: isolate;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.gpx-map-panel p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Téléchargement GPX */
+
+.track-download {
+  margin-top: 8px;
+  color: var(--ochre);
+}
+
+/* Informations de sécurité */
+
+.track-disclaimer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Optimisation mobile */
+
+@media (max-width: 640px) {
+
+  .gpx-map {
+    height: 300px;
+  }
+
+  .gpx-map-panel .button {
+    width: 100%;
+  }
+
+  .track-stats {
+    gap: 8px;
+  }
+
+}
+
+/* FIN CUSTOM 02 — CARTES & ITINERAIRES */
+
