@@ -85,9 +85,9 @@ function Roadbook() {
         <img className="hero-image" src={imageUrl('hero', 1376)} srcSet={`${imageUrl('hero', 800)} 800w, ${imageUrl('hero', 1120)} 1120w, ${imageUrl('hero', 1376)} 1376w`} sizes="(max-width: 640px) 1030px, 100vw" alt="" fetchPriority="high" />
         <div className="frame hero-inner">
           <div className="hero-copy">
-            <SectionLabel>Carnet de route indépendant</SectionLabel>
-            <h1 id="hero-title">La route,<br /><em>autrement.</em></h1>
-            <p>Vanlife, grands espaces et détours imprévus.<br className="wide-break" /> Un carnet pour ceux qui préfèrent les chemins de traverse.</p>
+            <SectionLabel>Carnet de route sauvage</SectionLabel>
+            <h1 id="hero-title">La montagne,<br /><em>autrement.</em></h1>
+            <p>Randos, photographies et grands espaces.<br className="wide-break" /> Vivre l'instant présent.</p>
             <a className="button button-gold" href="#videos">Explorer le carnet <Icon name="arrow" /></a>
           </div>
           <div className="hero-foot">
@@ -99,10 +99,10 @@ function Roadbook() {
 
       <section className="frame about section-pad" id="a-propos" aria-labelledby="about-title">
         <div>
-          <SectionLabel>01 / L’esprit du projet</SectionLabel>
-          <h2 id="about-title">L’appel des<br /><em>chemins de traverse.</em></h2>
-          <p>Hors Bitume est un carnet consacré à la vie en van et aux journées passées dehors. L’idée est de rouler moins vite, de s’arrêter plus souvent et de garder une trace de ce qu’on ne remarque pas depuis les grands axes.</p>
-          <p>Au fil des pages : des films courts, des paysages, des idées de matériel et des fichiers GPX à explorer.</p>
+          <SectionLabel>01 / About me</SectionLabel>
+          <h2 id="about-title">L’appel des<br /><em>montagnes.</em></h2>
+          <p>Au-delà des sommets c'est un un carnet consacré à ma vie en montagne. A bord de mon Crafter II aménagé par mes soins, je voyage au grè de mes envies d'aventures sauvages. Ici je partage des vidéos, des photos ainsi que mes traces GPX et mon matériel.</p>
+          <p>Au fil des pages : je partage des films courts, des paysages, mon matériel et des fichiers GPX à explorer.</p>
           <Link className="text-link" to="/posts/$slug" params={{ slug: 'premier-depart' }}>Préparer un premier départ <Icon name="arrow" /></Link>
         </div>
         <figure className="about-image">
