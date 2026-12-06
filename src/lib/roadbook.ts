@@ -33,6 +33,17 @@ export const tracks = [
     duration: '7 jours',
     description: 'Une itinérance automnale en autonomie entre bivouacs, refuges et grands espaces alpins.',
   },
+
+{
+  file: 'trail-running-sallanches',
+  title: 'Trail running — Sallanches',
+  detail: 'Trail running · Haute-Savoie · France',
+  distance: '16,3 km',
+  elevation: '768 m+',
+  duration: '2h20',
+  description: 'Un parcours de trail au départ de Sallanches avec plus de 750 mètres de dénivelé positif, direction le lac des Ilettes et sur les hauteurs du Luzier.',
+},
+
 ] as const
 
 export function imageUrl(file: string, width: number) {
