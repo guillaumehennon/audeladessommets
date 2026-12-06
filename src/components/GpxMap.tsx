@@ -38,7 +38,8 @@ export default function GpxMap({ file }: { file: string }) {
           maxZoom: 19,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>)',
         })
-        const trace = L.geoJSON(data, { style: { color: '#795422', weight: 4, opacity: 1 } }).addTo(map)
+        L.geoJSON(data, { interactive: false, style: { color: '#ffffff', weight: 9, opacity: 1 } }).addTo(map)
+        const trace = L.geoJSON(data, { style: { color: '#1565e8', weight: 5, opacity: 1 } }).addTo(map)
         const bounds = trace.getBounds()
         if (!bounds.isValid()) throw new Error('Trace vide')
         map.fitBounds(bounds, { padding: [20, 20], maxZoom: 15 })
