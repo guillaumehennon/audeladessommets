@@ -24,7 +24,15 @@ const CONFIG = {
     'architecture',
     'ambiances',
   ],
-  extensions: ['.jpg', '.jpeg', '.png', '.webp'],
+  extensions: [
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.webp',
+  '.tif',
+  '.tiff',
+  '.avif',
+],
 };
 
 let processed = 0;
@@ -99,20 +107,51 @@ async function optimizeCategory(category) {
         continue;
       }
 
-      const result = await sharp(source)
-        .rotate()
-        .resize({
-          width: CONFIG.maxSize,
-          height: CONFIG.maxSize,
-          fit: 'inside',
-          withoutEnlargement: true,
-        })
-        .toColourspace('srgb')
-        .webp({
-          quality: CONFIG.quality,
-          effort: CONFIG.effort,
-        })
-        .toFile(temporary);
+      const metadata = await sharp(source).metadata();
+
+const preserveWebp =
+  metadata.format === 'webp' &&
+  metadata.width > 0 &&
+  metadata.height > 0 &&
+  metadata.width <= CONFIG.maxSize &&
+  metadata.height <= CONFIG.maxSize &&
+  metadata.space === 'srgb' &&
+  (!metadata.orientation || metadata.orientation === 1) &&
+  (!metadata.pages || metadata.pages === 1) &&
+  !metadata.exif &&
+  !metadata.xmp &&
+  !metadata.iptc &&
+  !metadata.icc;
+
+let result;
+
+if (preserveWebp) {
+  await fs.copyFile(source, temporary);
+
+  result = {
+    width: metadata.width,
+    height: metadata.height,
+    size: sourceStat.size,
+  };
+
+  console.log('  WebP conserve sans recompression');
+
+} else {
+  result = await sharp(source)
+    .rotate()
+    .resize({
+      width: CONFIG.maxSize,
+      height: CONFIG.maxSize,
+      fit: 'inside',
+      withoutEnlargement: true,
+    })
+    .toColourspace('srgb')
+    .webp({
+      quality: CONFIG.quality,
+      effort: CONFIG.effort,
+    })
+    .toFile(temporary);
+}
 
       await fs.rename(temporary, destination);
 
