@@ -78,6 +78,9 @@ importers:
       sanitize-html:
         specifier: 2.18.1
         version: 2.18.1
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@22.20.5)
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3

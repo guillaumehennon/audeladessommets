@@ -42,3 +42,8 @@ Thumbs.db
 # Editor temporary files
 *.swp
 *.tmp
+# Original photographs - never publish
+/images-originals/
+
+# Temporary image processing files
+*.webp.tmp
