@@ -1,0 +1,44 @@
+
+# ==========================================
+# AU-DELA DES SOMMETS
+# Configuration Git - V1.4
+# ==========================================
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.netlify/
+.content-collections/
+.tanstack/
+.vite/
+
+# Generated routing
+src/routeTree.gen.ts
+
+# Generated GPX map files
+public/gpx/*.geojson
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Package manager
+package-lock.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Editor temporary files
+*.swp
+*.tmp
