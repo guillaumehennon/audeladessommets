@@ -4,6 +4,7 @@ import type { FormEvent, ReactNode } from 'react'
 import { equipment, films, imageUrl, pictures, sections, tracks } from '@/lib/roadbook'
 import { siteName } from '@/lib/site'
 import GpxMap from '@/components/GpxMap'
+import PhotoGallery from '@/components/PhotoGallery'
 
 export const Route = createFileRoute('/')({ component: Roadbook })
 
@@ -130,19 +131,7 @@ function Roadbook() {
         </div>
       </section>
 
-      <section className="frame section-pad" id="galerie" aria-labelledby="gallery-title">
-        <SectionLabel>03 / Carnet visuel</SectionLabel>
-        <div className="section-heading"><h2 id="gallery-title">Arrêts sur <em>image.</em></h2><p>Une galerie d’illustrations inspirées des paysages alpins.</p></div>
-        <div className="gallery-grid">
-          {pictures.map((item) => <figure key={item.file}>
-            <button className="media-button gallery-preview" onClick={() => showMedia({ kind: 'picture', item })} aria-label={`Agrandir : ${item.title}`}>
-              <img loading="lazy" src={imageUrl(item.file, 680)} alt={item.alt} />
-              <span className="zoom-button"><Icon name="plus" /></span>
-            </button>
-            <figcaption>{item.title}</figcaption>
-          </figure>)}
-        </div>
-      </section>
+   <PhotoGallery />
 
       <section className="gear section-pad" id="materiel" aria-labelledby="gear-title">
         <div className="frame gear-layout">

@@ -409,3 +409,283 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 
 /* FIN CUSTOM 02 — CARTES & ITINERAIRES */
 
+
+/* ==========================================
+   CUSTOM 03 — GALERIE PHOTOGRAPHIQUE
+   Au-delà des sommets
+   ========================================== */
+
+/* --- Filtres photographiques --- */
+
+.photo-gallery .photo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.photo-gallery .photo-filter {
+  appearance: none;
+  padding: 10px 18px;
+  min-height: 44px;
+  border: 1px solid var(--line, #d5d0c4);
+  border-radius: 2px;
+  background: transparent;
+  color: #252c23;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.photo-gallery .photo-filter:hover {
+  border-color: #795422;
+  background: #eee8da;
+}
+
+.photo-gallery .photo-filter.is-active {
+  background: #252c23;
+  border-color: #252c23;
+  color: #f6f3ea;
+}
+
+.photo-gallery .photo-filter:focus-visible,
+.photo-gallery .photo-preview:focus-visible {
+  outline: 2px solid #795422;
+  outline-offset: 4px;
+}
+
+/* --- Compteur de photographies --- */
+
+.photo-gallery .photo-count {
+  margin-bottom: 24px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #795422;
+}
+
+/* --- Grille photographique --- */
+
+.photo-gallery .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 24px;
+}
+
+.photo-gallery .photo-card {
+  min-width: 0;
+  margin: 0;
+}
+
+/* --- Photographies --- */
+
+.photo-gallery .photo-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #eee8da;
+  cursor: zoom-in;
+}
+
+.photo-gallery .photo-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 350ms ease;
+}
+
+@media (hover: hover) {
+  .photo-gallery .photo-preview:hover img {
+    transform: scale(1.025);
+  }
+}
+
+/* --- Bouton d'agrandissement --- */
+
+.photo-gallery .photo-preview .zoom-button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(37, 44, 35, 0.85);
+  color: #f6f3ea;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* --- Légendes photographiques --- */
+
+.photo-gallery .photo-card figcaption {
+  padding: 14px 0 0;
+}
+
+.photo-gallery .photo-card .micro {
+  margin: 0 0 5px;
+  color: #795422;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.photo-gallery .photo-title {
+  margin: 0;
+  font-family: var(--display, Georgia, serif);
+  font-size: 19px;
+  line-height: 1.35;
+  color: #252c23;
+}
+
+/* --- Catégories sans photographie --- */
+
+.photo-gallery .photo-empty {
+  padding: 48px 20px;
+  border: 1px dashed var(--line, #d5d0c4);
+  color: #62665b;
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* --- Fenêtre d'agrandissement --- */
+
+.photo-gallery .photo-dialog {
+  box-sizing: border-box;
+  width: min(94vw, 1600px);
+  max-width: 94vw;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #41483d;
+  background: #1b211b;
+  color: #f6f3ea;
+  overflow: auto;
+}
+
+.photo-gallery .photo-dialog::backdrop {
+  background: rgba(10, 14, 10, 0.92);
+}
+
+.photo-gallery .photo-dialog .dialog-inner {
+  padding: 20px;
+}
+
+.photo-gallery .photo-dialog .dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.photo-gallery .photo-dialog .dialog-header h2 {
+  margin: 0;
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(18px, 2vw, 26px);
+  color: #f6f3ea;
+}
+
+.photo-gallery .photo-dialog .dialog-close {
+  position: static;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e5bd79;
+  border-radius: 50%;
+  background: transparent;
+  color: #f6f3ea;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.photo-gallery .photo-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72dvh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.photo-gallery .photo-credit {
+  margin: 16px 0 0;
+  color: #e5bd79;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* --- Tablettes --- */
+
+@media (max-width: 1000px) {
+  .photo-gallery .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+}
+
+/* --- Smartphones --- */
+
+@media (max-width: 640px) {
+  .photo-gallery .photo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .photo-gallery .photo-filters {
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .photo-gallery .photo-filter {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .photo-gallery .photo-title {
+    font-size: 18px;
+  }
+
+  .photo-gallery .photo-dialog {
+    width: 96vw;
+    max-width: 96vw;
+  }
+
+  .photo-gallery .photo-dialog .dialog-inner {
+    padding: 12px;
+  }
+
+  .photo-gallery .photo-dialog img {
+    max-height: 70dvh;
+  }
+}
+
+/* --- Accessibilité des animations --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery .photo-preview img,
+  .photo-gallery .photo-filter {
+    transition: none;
+  }
+
+  .photo-gallery .photo-preview:hover img {
+    transform: none;
+  }
+}
+
+/* FIN CUSTOM 03 — GALERIE PHOTOGRAPHIQUE */
