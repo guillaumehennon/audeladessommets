@@ -689,3 +689,246 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 }
 
 /* FIN CUSTOM 03 — GALERIE PHOTOGRAPHIQUE */
+
+/* ========================================
+   CUSTOM 04 — ÉQUIPEMENTS & MATÉRIEL
+   Au-delà des sommets
+   ======================================== */
+
+/* Liste des équipements */
+
+.gear-list .equipment-items {
+  margin-bottom: 24px;
+}
+
+.gear-list .equipment-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 15px;
+}
+
+/* Séparation légère entre les équipements */
+
+.equipment-item + .equipment-item {
+  border-top: 1px solid rgba(121, 84, 34, 0.12);
+}
+
+/* Organisation du contenu textuel */
+
+.equipment-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Famille de matériel */
+
+.gear-list .equipment-family {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+
+/* Nom de l'équipement */
+
+.equipment-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Marque et modèle */
+
+.gear-list .equipment-model {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ochre);
+}
+
+/* Description */
+
+.gear-list .equipment-description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Caractéristiques techniques */
+
+.equipment-weight {
+  font-size: 12px;
+}
+
+/* Retour d'expérience */
+
+.gear-list .equipment-experience {
+  margin-top: 4px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Photographies facultatives */
+
+.gear-list .equipment-item--illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.equipment-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.equipment-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Liens complémentaires */
+
+.equipment-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.equipment-links a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ochre);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.equipment-links a:hover {
+  text-decoration: none;
+}
+
+/* Transparence des partenariats */
+
+.equipment-partnership {
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Focus accessible des accordéons */
+
+.gear-list summary:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.gear-list summary:focus-visible {
+  outline: 1px solid var(--ochre);
+  outline-offset: 4px;
+}
+
+/* Animation discrète des icônes */
+
+.gear-list summary .icon {
+  transition: transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-list summary .icon {
+    transition: none;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 640px) {
+
+  .gear-list .equipment-items {
+    margin-left: 0;
+    margin-bottom: 20px;
+  }
+
+  .gear-list .equipment-item {
+    padding-block: 14px;
+  }
+
+  .gear-list .equipment-item--illustrated {
+    grid-template-columns: minmax(0, 100px) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .equipment-name {
+    font-size: 14px;
+  }
+
+  .gear-list .equipment-description {
+    font-size: 13px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .gear-list .equipment-item--illustrated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .equipment-image {
+    max-width: 180px;
+  }
+
+}
+
+/* FIN CUSTOM 04 */
+
+
+/* ======================================================
+   CUSTOM 05 — EQUIPMENT PRODUCT LINKS
+   Au-delà des sommets
+   ====================================================== */
+
+.equipment-image-link {
+  display: block;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.equipment-image-link img {
+  transition: opacity 220ms ease;
+}
+
+.equipment-image-link:hover img {
+  opacity: .85;
+}
+
+.gear-list .equipment-product-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ochre);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+}
+
+.gear-list .equipment-product-link:hover {
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.equipment-image-link:focus-visible,
+.equipment-product-link:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .equipment-image-link img,
+  .equipment-product-link {
+    transition: none;
+  }
+}

@@ -47,3 +47,5 @@ Thumbs.db
 
 # Temporary image processing files
 *.webp.tmp
+# Local development configuration
+/vite.local.config.ts

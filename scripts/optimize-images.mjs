@@ -6,34 +6,66 @@ import { fileURLToPath } from 'node:url';
 
 // ========================================
 // AU-DELÀ DES SOMMETS
-// Automatic photography optimization
+// Automatic image optimization
+// Gallery & Equipment
 // ========================================
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
+// ========================================
+// CONFIGURATION
+// ========================================
+
 const CONFIG = {
-  input: path.join(ROOT, 'images-originals'),
-  output: path.join(ROOT, 'public/img/gallery'),
-  maxSize: 2560,
-  quality: 88,
   effort: 6,
-  categories: [
-    'montagne',
-    'faune',
-    'flore',
-    'architecture',
-    'ambiances',
-  ],
+
   extensions: [
-  '.jpg',
-  '.jpeg',
-  '.png',
-  '.webp',
-  '.tif',
-  '.tiff',
-  '.avif',
-],
+    '.jpg',
+    '.jpeg',
+    '.png',
+    '.webp',
+    '.tif',
+    '.tiff',
+    '.avif',
+  ],
+
+  collections: [
+    {
+      id: 'gallery',
+      title: 'Galerie photographique',
+      input: path.join(ROOT, 'images-originals'),
+      output: path.join(ROOT, 'public/img/gallery'),
+      maxSize: 2560,
+      quality: 88,
+      categories: [
+        'montagne',
+        'faune',
+        'flore',
+        'architecture',
+        'ambiances',
+      ],
+    },
+
+    {
+      id: 'equipment',
+      title: 'Equipements et materiel',
+      input: path.join(ROOT, 'images-originals/equipment'),
+      output: path.join(ROOT, 'public/img/equipment'),
+      maxSize: 1200,
+      quality: 85,
+      categories: [
+        'sentiers',
+        'photo-video',
+        'van-life',
+        'montagne',
+      ],
+    },
+  ],
 };
+
+// ========================================
+// STATISTICS & OPTIONS
+// ========================================
 
 let processed = 0;
 let skipped = 0;
@@ -42,6 +74,12 @@ let originalBytes = 0;
 let optimizedBytes = 0;
 
 const force = process.argv.includes('--force');
+const galleryOnly = process.argv.includes('--gallery');
+const equipmentOnly = process.argv.includes('--equipment');
+
+// ========================================
+// UTILITIES
+// ========================================
 
 function formatSize(bytes) {
   return bytes >= 1024 * 1024
@@ -58,9 +96,21 @@ function slugify(name) {
     .replace(/^-+|-+$/g, '');
 }
 
-async function optimizeCategory(category) {
-  const inputDir = path.join(CONFIG.input, category);
-  const outputDir = path.join(CONFIG.output, category);
+// ========================================
+// IMAGE OPTIMIZATION
+// ========================================
+
+async function optimizeCategory(collection, category) {
+
+  const inputDir = path.join(
+    collection.input,
+    category
+  );
+
+  const outputDir = path.join(
+    collection.output,
+    category
+  );
 
   await fs.mkdir(inputDir, { recursive: true });
   await fs.mkdir(outputDir, { recursive: true });
@@ -72,6 +122,7 @@ async function optimizeCategory(category) {
   const names = new Set();
 
   for (const file of files) {
+
     if (!file.isFile()) continue;
 
     const extension = path.extname(file.name).toLowerCase();
@@ -89,12 +140,25 @@ async function optimizeCategory(category) {
     names.add(name);
 
     const source = path.join(inputDir, file.name);
-    const destination = path.join(outputDir, `${name}.webp`);
+
+    const destination = path.join(
+      outputDir,
+      `${name}.webp`
+    );
+
     const temporary = `${destination}.tmp`;
 
+    const label =
+      `${collection.id}/${category}/${name}.webp`;
+
     try {
+
       const sourceStat = await fs.stat(source);
-      const outputStat = await fs.stat(destination).catch(() => null);
+
+      const outputStat = await fs.stat(destination)
+        .catch(() => null);
+
+      // Skip images already optimized
 
       if (
         !force &&
@@ -102,56 +166,60 @@ async function optimizeCategory(category) {
         outputStat.size > 0 &&
         outputStat.mtimeMs >= sourceStat.mtimeMs
       ) {
-        console.log(`SKIP : ${category}/${name}.webp`);
+        console.log(`SKIP : ${label}`);
         skipped++;
         continue;
       }
 
       const metadata = await sharp(source).metadata();
 
-const preserveWebp =
-  metadata.format === 'webp' &&
-  metadata.width > 0 &&
-  metadata.height > 0 &&
-  metadata.width <= CONFIG.maxSize &&
-  metadata.height <= CONFIG.maxSize &&
-  metadata.space === 'srgb' &&
-  (!metadata.orientation || metadata.orientation === 1) &&
-  (!metadata.pages || metadata.pages === 1) &&
-  !metadata.exif &&
-  !metadata.xmp &&
-  !metadata.iptc &&
-  !metadata.icc;
+      // Preserve compatible WebP images
 
-let result;
+      const preserveWebp =
+        metadata.format === 'webp' &&
+        metadata.width > 0 &&
+        metadata.height > 0 &&
+        metadata.width <= collection.maxSize &&
+        metadata.height <= collection.maxSize &&
+        metadata.space === 'srgb' &&
+        (!metadata.orientation || metadata.orientation === 1) &&
+        (!metadata.pages || metadata.pages === 1) &&
+        !metadata.exif &&
+        !metadata.xmp &&
+        !metadata.iptc &&
+        !metadata.icc;
 
-if (preserveWebp) {
-  await fs.copyFile(source, temporary);
+      let result;
 
-  result = {
-    width: metadata.width,
-    height: metadata.height,
-    size: sourceStat.size,
-  };
+      if (preserveWebp) {
 
-  console.log('  WebP conserve sans recompression');
+        await fs.copyFile(source, temporary);
 
-} else {
-  result = await sharp(source)
-    .rotate()
-    .resize({
-      width: CONFIG.maxSize,
-      height: CONFIG.maxSize,
-      fit: 'inside',
-      withoutEnlargement: true,
-    })
-    .toColourspace('srgb')
-    .webp({
-      quality: CONFIG.quality,
-      effort: CONFIG.effort,
-    })
-    .toFile(temporary);
-}
+        result = {
+          width: metadata.width,
+          height: metadata.height,
+          size: sourceStat.size,
+        };
+
+        console.log('  WebP conserve sans recompression');
+
+      } else {
+
+        result = await sharp(source)
+          .rotate()
+          .resize({
+            width: collection.maxSize,
+            height: collection.maxSize,
+            fit: 'inside',
+            withoutEnlargement: true,
+          })
+          .toColourspace('srgb')
+          .webp({
+            quality: collection.quality,
+            effort: CONFIG.effort,
+          })
+          .toFile(temporary);
+      }
 
       await fs.rename(temporary, destination);
 
@@ -163,31 +231,60 @@ if (preserveWebp) {
         (1 - result.size / sourceStat.size) * 100
       ).toFixed(1);
 
-      console.log(`OK : ${category}/${name}.webp`);
+      console.log(`OK : ${label}`);
+
       console.log(
         `  ${result.width} x ${result.height} px`
       );
+
       console.log(
         `  ${formatSize(sourceStat.size)} -> ${formatSize(result.size)}`
       );
+
       console.log(`  Reduction : ${reduction}%`);
 
     } catch (error) {
+
       errors++;
+
       await fs.rm(temporary, { force: true });
+
       console.error(`ERROR : ${file.name}`);
       console.error(error.message);
     }
   }
 }
 
+// ========================================
+// MAIN
+// ========================================
+
 async function main() {
+
   console.log('\nAU-DELA DES SOMMETS');
-  console.log('Optimisation des photographies');
+  console.log('Optimisation des images');
   console.log('--------------------------------');
 
-  for (const category of CONFIG.categories) {
-    await optimizeCategory(category);
+  for (const collection of CONFIG.collections) {
+
+    if (
+      galleryOnly &&
+      !equipmentOnly &&
+      collection.id !== 'gallery'
+    ) continue;
+
+    if (
+      equipmentOnly &&
+      !galleryOnly &&
+      collection.id !== 'equipment'
+    ) continue;
+
+    console.log(`\n${collection.title}`);
+    console.log('--------------------------------');
+
+    for (const category of collection.categories) {
+      await optimizeCategory(collection, category);
+    }
   }
 
   console.log('\n--------------------------------');
@@ -198,6 +295,7 @@ async function main() {
   console.log(`Poids optimise : ${formatSize(optimizedBytes)}`);
 
   if (originalBytes > 0) {
+
     const reduction = (
       (1 - optimizedBytes / originalBytes) * 100
     ).toFixed(1);

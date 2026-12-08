@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { equipment, films, imageUrl, pictures, sections, tracks } from '@/lib/roadbook'
+import { films, imageUrl, pictures, sections, tracks } from '@/lib/roadbook'
 import { siteName } from '@/lib/site'
 import GpxMap from '@/components/GpxMap'
 import PhotoGallery from '@/components/PhotoGallery'
+import EquipmentList from '@/components/EquipmentList'
 
 export const Route = createFileRoute('/')({ component: Roadbook })
 
@@ -133,17 +134,40 @@ function Roadbook() {
 
    <PhotoGallery />
 
-      <section className="gear section-pad" id="materiel" aria-labelledby="gear-title">
-        <div className="frame gear-layout">
-          <div><SectionLabel>04 / Dans le van</SectionLabel><h2 id="gear-title">Emporter<br /><em>l’essentiel.</em></h2><p>Une liste de départ à adapter à vos habitudes, à la saison et au temps passé hors réseau.</p></div>
-          <div className="gear-list">
-            {equipment.map((group, index) => <details key={group.title} open={index === 0 ? true : undefined}>
-              <summary><span className="micro">0{index + 1}</span><span>{group.title}</span><Icon name="plus" /></summary>
-              <ul>{group.items.map(([label, note]) => <li key={label}><strong>{label}</strong><span>{note}</span></li>)}</ul>
-            </details>)}
-          </div>
-        </div>
-      </section>
+      
+{/* ========================================
+    04 — ÉQUIPEMENTS & MATÉRIEL
+    ======================================== */}
+
+<section
+  className="gear section-pad"
+  id="materiel"
+  aria-labelledby="gear-title"
+>
+  <div className="frame gear-layout">
+
+    <div>
+      <SectionLabel>
+        04 / Équipements & matériel
+      </SectionLabel>
+
+      <h2 id="gear-title">
+        Emporter<br />
+        <em>l’essentiel.</em>
+      </h2>
+
+      <p>
+        Sur les sentiers, en altitude ou à bord du van,
+        découvrez les équipements qui m’accompagnent
+        au fil de mes aventures.
+      </p>
+    </div>
+
+    <EquipmentList />
+
+  </div>
+</section>
+
 
      
 <section
