@@ -19,7 +19,7 @@ export const siteLocale = "fr_FR";
 export const siteAuthor = "Guillaume Hennon";
 
 // Adresses du site
-export const siteUrl = "https://audeladessommets.netlify.app";
+export const siteUrl = "https://audeladessommets.com";
 
 export const siteFutureUrl = "https://audeladessommets.com";
 
