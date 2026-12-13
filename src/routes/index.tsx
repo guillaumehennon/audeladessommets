@@ -200,7 +200,7 @@ function Roadbook() {
                       getImageDimensions(`/img/${item.image.file}.webp`)?.height
                     }
                     maxWidth={820}
-                    quality={85}
+                    quality={75}
                     sizes="(max-width: 850px) 90vw, 45vw"
                     loading="lazy"
                   />

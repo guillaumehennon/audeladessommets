@@ -12,7 +12,7 @@ export type ImageDimensions = {
 
 const manifest: Record<string, ImageDimensions> = imageManifest;
 
-export const IMAGE_WIDTHS = [320, 480, 640, 960, 1280, 1920, 2560];
+export const IMAGE_WIDTHS = [320, 480, 640, 720, 960, 1280, 1920, 2560];
 
 // Identification des images locales
 export function isLocalImage(src: string): boolean {
