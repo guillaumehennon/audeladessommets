@@ -60,6 +60,16 @@ const CONFIG = {
         'montagne',
       ],
     },
+
+    {
+  id: 'articles',
+  title: 'Photographies editoriales',
+  input: path.join(ROOT, 'images-originals/articles'),
+  output: path.join(ROOT, 'public/img/articles'),
+  maxSize: 2560,
+  quality: 88,
+  categories: null,
+},
   ],
 };
 
@@ -74,8 +84,12 @@ let originalBytes = 0;
 let optimizedBytes = 0;
 
 const force = process.argv.includes('--force');
-const galleryOnly = process.argv.includes('--gallery');
-const equipmentOnly = process.argv.includes('--equipment');
+
+const selectedCollections = [
+  'gallery',
+  'equipment',
+  'articles',
+].filter(id => process.argv.includes(`--${id}`));
 
 // ========================================
 // UTILITIES
@@ -95,7 +109,36 @@ function slugify(name) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+async function getCategories(collection) {
 
+  // Collections avec des categories fixes
+  if (Array.isArray(collection.categories)) {
+    return collection.categories;
+  }
+
+  // Creation des dossiers si necessaire
+  await fs.mkdir(collection.input, {
+    recursive: true,
+  });
+
+  await fs.mkdir(collection.output, {
+    recursive: true,
+  });
+
+  // Detection automatique des dossiers d'articles
+  const entries = await fs.readdir(
+    collection.input,
+    { withFileTypes: true }
+  );
+
+  return entries
+    .filter(entry =>
+      entry.isDirectory() &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.name)
+    )
+    .map(entry => entry.name)
+    .sort();
+}
 // ========================================
 // IMAGE OPTIMIZATION
 // ========================================
@@ -267,25 +310,27 @@ async function main() {
 
   for (const collection of CONFIG.collections) {
 
-    if (
-      galleryOnly &&
-      !equipmentOnly &&
-      collection.id !== 'gallery'
-    ) continue;
-
-    if (
-      equipmentOnly &&
-      !galleryOnly &&
-      collection.id !== 'equipment'
-    ) continue;
-
-    console.log(`\n${collection.title}`);
-    console.log('--------------------------------');
-
-    for (const category of collection.categories) {
-      await optimizeCategory(collection, category);
-    }
+  if (
+    selectedCollections.length > 0 &&
+    !selectedCollections.includes(collection.id)
+  ) {
+    continue;
   }
+
+  console.log(`\n${collection.title}`);
+  console.log('--------------------------------');
+
+  const categories = await getCategories(collection);
+
+  if (categories.length === 0) {
+    console.log('Aucun dossier a traiter.');
+    continue;
+  }
+
+  for (const category of categories) {
+    await optimizeCategory(collection, category);
+  }
+}
 
   console.log('\n--------------------------------');
   console.log(`Images optimisees : ${processed}`);

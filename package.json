@@ -4,30 +4,28 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "build": "pnpm run gpx:convert && vite build",
+    "build": "pnpm run gpx:convert && pnpm run images:manifest && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "gpx:convert": "python3 scripts/convert-gpx.py",
-    "images:optimize": "node scripts/optimize-images.mjs"
+    "images:optimize": "node scripts/optimize-images.mjs && pnpm run images:manifest",
+    "images:manifest": "node scripts/generate-image-manifest.mjs"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-start": "1.169.4",
-    "class-variance-authority": "0.7.1",
-    "clsx": "2.1.1",
     "leaflet": "1.9.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "3.7.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@content-collections/core": "0.15.3",
     "@content-collections/vite": "0.3.1",
-    "@netlify/vite-plugin-tanstack-start": "1.3.20",
+    "@netlify/vite-plugin-tanstack-start": "1.4.0",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.3",
     "@types/leaflet": "1.9.21",

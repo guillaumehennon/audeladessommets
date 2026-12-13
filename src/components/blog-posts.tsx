@@ -1,8 +1,11 @@
-import { Link } from '@tanstack/react-router'
-
-import { type Post } from 'content-collections'
-import { formatDate, newestPosts } from '@/lib/blog'
-import { CategoryLinks } from './category-links'
+import { Link } from "@tanstack/react-router";
+import type { PostPreview } from "@/lib/post-preview";
+import { newestPosts } from "@/lib/blog";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import SiteIcon from "@/components/SiteIcon";
+import ArticleCard from "@/components/ArticleCard";
+import { CategoryLinks } from "./category-links";
 
 export default function BlogPosts({
   title,
@@ -10,71 +13,78 @@ export default function BlogPosts({
   categories,
   selectedCategory,
 }: {
-  title: string
-  posts: Post[]
-  categories: string[]
-  selectedCategory?: string
+  title: string;
+    posts: PostPreview[];
+  categories: string[];
+  selectedCategory?: string;
 }) {
+  const sortedPosts = newestPosts(posts);
+
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-4">{title}</h1>
-      <CategoryLinks categories={categories} selected={selectedCategory} />
-      {!posts.length && (
-        <div className="mt-8">
-          <p>
-            {selectedCategory
-              ? `Pas encore d’article dans « ${selectedCategory} ».`
-              : 'Pas encore d’article publié.'}
+    <div className="roadbook carnets-page">
+      <SiteHeader />
+
+      <section className="carnets-intro" aria-labelledby="category-title">
+        <div className="frame">
+          <nav className="carnets-breadcrumb" aria-label="Fil d’Ariane">
+            <Link to="/">Accueil</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/carnets">Les carnets</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{title}</span>
+          </nav>
+
+          <p className="section-label">Les catégories</p>
+
+          <h1 id="category-title">{title}</h1>
+
+          <p className="carnets-intro-text">
+            Découvrez les articles et carnets consacrés à cette rubrique.
           </p>
-          {selectedCategory && (
-            <Link to="/" className="mt-4 inline-block underline">
-              Revenir au carnet
-            </Link>
-          )}
+
+          <CategoryLinks categories={categories} selected={selectedCategory} />
         </div>
-      )}
-      <div className="space-y-8 mt-8">
-        {newestPosts(posts).map((post) => (
-          <article key={post.slug}>
-            {post.image && (
-              <Link
-                to="/posts/$slug"
-                params={{ slug: post.slug }}
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <img
-                  src={post.image}
-                  alt=""
-                  loading="lazy"
-                  width={800}
-                  height={450}
-                  className="mb-4 aspect-video w-full rounded-lg object-cover"
-                />
-              </Link>
-            )}
-            <h2 className="text-xl font-semibold">
-              <Link
-                to="/posts/$slug"
-                params={{ slug: post.slug }}
-                className="hover:underline"
-              >
-                {post.title}
-              </Link>
-            </h2>
-            <time
-              dateTime={post.date}
-              className="block text-sm text-gray-500 mt-1"
-            >
-              {formatDate(post.date)}
-            </time>
-            <p className="mt-2 text-gray-700">{post.summary}</p>
-            <div className="mt-3">
-              <CategoryLinks categories={post.categories} />
+      </section>
+
+      <section
+        className="carnets-list section-pad"
+        aria-labelledby="category-list-title"
+      >
+        <div className="frame">
+          <p className="section-label">Histoires et découvertes</p>
+
+          <h2 id="category-list-title">
+            Les derniers <em>carnets.</em>
+          </h2>
+
+          <p className="carnets-count">
+            {sortedPosts.length}{" "}
+            {sortedPosts.length === 1 ? "carnet" : "carnets"}
+          </p>
+
+          {sortedPosts.length > 0 ? (
+            <div className="carnets-grid">
+              {sortedPosts.map((post) => (
+                <ArticleCard key={post.slug} post={post} />
+              ))}
             </div>
-          </article>
-        ))}
-      </div>
+          ) : (
+            <div className="carnets-empty">
+              <p>
+                De nouvelles aventures seront bientôt à découvrir dans cette
+                rubrique.
+              </p>
+            </div>
+          )}
+
+          <Link to="/carnets" className="text-link">
+            Voir tous les carnets
+            <SiteIcon name="arrow" />
+          </Link>
+        </div>
+      </section>
+
+      <SiteFooter />
     </div>
-  )
+  );
 }

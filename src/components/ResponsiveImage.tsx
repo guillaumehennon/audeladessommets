@@ -1,5 +1,13 @@
-
 import type { ImgHTMLAttributes } from 'react'
+
+import {
+  getImageUrl,
+  getImageSrcSet,
+  getImageDimensions,
+} from '@/lib/images'
+
+// Compatibilité avec les imports existants
+export { getImageUrl } from '@/lib/images'
 
 // ======================================================
 // AU-DELÀ DES SOMMETS
@@ -16,35 +24,6 @@ type ResponsiveImageProps = Omit<
   maxWidth?: number
 }
 
-const IMAGE_WIDTHS = [
-  320, 480, 640, 960, 1280, 1920, 2560,
-]
-
-export function getImageUrl(
-  src: string,
-  width: number,
-  quality = 85,
-): string {
-  // Utiliser les images originales en développement local
-  if (import.meta.env.DEV) {
-    return src
-  }
-
-  // Transformer uniquement les images locales
-  if (!src.startsWith('/') || src.startsWith('//')) {
-    return src
-  }
-
-  const params = new URLSearchParams({
-    url: src,
-    w: String(width),
-    q: String(quality),
-    fm: 'webp',
-  })
-
-  return `/.netlify/images?${params.toString()}`
-}
-
 export default function ResponsiveImage({
   src,
   alt,
@@ -55,32 +34,25 @@ export default function ResponsiveImage({
   decoding = 'async',
   ...props
 }: ResponsiveImageProps) {
-  const widths = Array.from(
-    new Set([
-      ...IMAGE_WIDTHS.filter((width) => width <= maxWidth),
-      maxWidth,
-    ]),
-  ).sort((a, b) => a - b)
+  const dimensions = getImageDimensions(src)
 
-  const useCdn =
-    !import.meta.env.DEV &&
-    src.startsWith('/') &&
-    !src.startsWith('//')
-
-  const srcSet = useCdn
-    ? widths
-        .map(
-          (width) =>
-            `${getImageUrl(src, width, quality)} ${width}w`,
-        )
-        .join(', ')
-    : undefined
+  const effectiveMaxWidth = dimensions
+    ? Math.min(maxWidth, dimensions.width)
+    : maxWidth
 
   return (
     <img
       {...props}
-      src={getImageUrl(src, Math.min(960, maxWidth), quality)}
-      srcSet={srcSet}
+      src={getImageUrl(
+        src,
+        Math.min(960, effectiveMaxWidth),
+        quality,
+      )}
+      srcSet={getImageSrcSet(
+        src,
+        effectiveMaxWidth,
+        quality,
+      )}
       sizes={sizes}
       alt={alt}
       loading={loading}

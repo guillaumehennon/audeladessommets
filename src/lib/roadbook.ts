@@ -1,3 +1,5 @@
+import { getImageUrl, getImageDimensions } from '@/lib/images'
+
 export const sections = [
   ['a-propos', 'À propos'],
   ['videos', 'Vidéos'],
@@ -15,12 +17,6 @@ export const pictures = [
 export const films = [
   { file: 'en-altitude', title: 'Là-haut, le silence', image: pictures[0], theme: 'Escapade alpine' },
   { file: 'maison-roulante', title: 'Une maison qui roule', image: pictures[1], theme: 'Vie en van' },
-] as const
-
-export const equipment = [
-  { title: 'À bord du van', items: [['Éclairage rechargeable', 'Pour cuisiner dehors, lire et trouver son chemin après la tombée du jour.'], ['Réserve d’eau potable', 'Un jerrican dédié, facile à remplir et à nettoyer.'], ['Literie modulable', 'Des couches distinctes pour s’adapter aux nuits plus fraîches.']] },
-  { title: 'Sur les sentiers', items: [['Sac de randonnée', 'Une poche accessible pour l’eau, la carte et la veste de pluie.'], ['Trousse de premiers secours', 'À adapter à la durée de la sortie et à l’éloignement.'], ['Carte hors ligne', 'À télécharger avant le départ, avec une carte papier en secours.']] },
-  { title: 'Photo & vidéo', items: [['Appareil compact ou téléphone', 'Un appareil léger, facile à garder à portée de main.'], ['Trépied de voyage', 'Pour les images à l’aube et les cadrages fixes.'], ['Batteries de rechange', 'À recharger avant les longues journées loin du van.']] },
 ] as const
 
 export const tracks = [
@@ -46,6 +42,17 @@ export const tracks = [
 
 ] as const
 
+// ======================================================
+// Gestion des photographies historiques du site
+// ======================================================
+
 export function imageUrl(file: string, width: number) {
-  return `/.netlify/images?url=/img/${file}.webp&w=${width}&fm=webp`
+  const src = `/img/${file}.webp`
+  const dimensions = getImageDimensions(src)
+
+  const effectiveWidth = dimensions
+    ? Math.min(width, dimensions.width)
+    : width
+
+  return getImageUrl(src, effectiveWidth)
 }

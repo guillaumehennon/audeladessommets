@@ -19,6 +19,7 @@ src/routeTree.gen.ts
 
 # Generated GPX map files
 public/gpx/*.geojson
+public/gpx/*.stats.json
 
 # Python cache
 __pycache__/
@@ -47,5 +48,3 @@ Thumbs.db
 
 # Temporary image processing files
 *.webp.tmp
-# Local development configuration
-/vite.local.config.ts

@@ -1,0 +1,9 @@
+{
+  "terminal.integrated.enablePersistentSessions": true,
+  "terminal.integrated.persistentSessionReviveProcess": "onExit",
+  "terminal.integrated.persistentSessionScrollback": 1000,
+  "task.allowAutomaticTasks": "on",
+  "files.associations": {
+    "styles.css": "tailwindcss"
+  }
+}

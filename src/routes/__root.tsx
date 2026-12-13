@@ -3,10 +3,17 @@ import {
   Link,
   Scripts,
   createRootRoute,
-} from '@tanstack/react-router'
-import { siteName, siteDescription } from '@/lib/site'
+} from "@tanstack/react-router";
+import {
+  siteName,
+  siteTitle,
+  siteDescription,
+  siteLanguage,
+  siteLocale,
+  siteAuthor,
+} from "@/lib/site";
 
-import '../styles.css'
+import "../styles.css";
 
 export const Route = createRootRoute({
   notFoundComponent: () => (
@@ -18,47 +25,55 @@ export const Route = createRootRoute({
       </Link>
     </div>
   ),
+
   head: () => ({
-    links: [{ rel: 'icon', type: 'image/svg+xml', href: '/boussole.svg' }],
+    links: [
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/boussole.svg",
+      },
+    ],
     meta: [
       {
-        charSet: 'utf-8',
+        charSet: "utf-8",
       },
       {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
+        name: "viewport",
+        content: "width=device-width, initial-scale=1",
+      },
+
+      // Référencement général
+      {
+        title: siteTitle,
       },
       {
-        title: siteName,
-      },
-      {
-        name: 'description',
+        name: "description",
         content: siteDescription,
       },
       {
-        property: 'og:title',
+        name: "author",
+        content: siteAuthor,
+      },
+
+      // Open Graph — Identité du site
+      {
+        property: "og:site_name",
         content: siteName,
       },
       {
-        property: 'og:description',
-        content: siteDescription,
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
+        property: "og:locale",
+        content: siteLocale,
       },
     ],
   }),
+
   shellComponent: RootDocument,
-})
+});
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang={siteLanguage}>
       <head>
         <HeadContent />
       </head>
@@ -66,9 +81,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <a href="#main-content" className="sr-only focus:not-sr-only">
           Aller au contenu
         </a>
-        <main id="main-content" tabIndex={-1}>{children}</main>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
         <Scripts />
       </body>
     </html>
-  )
+  );
 }

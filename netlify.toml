@@ -11,3 +11,26 @@
   command = "npm run dev"
   targetPort = 3000
   port = 8888
+
+
+# SEO - Redirections des photographies renommees
+
+[[redirects]]
+  from = "/img/gallery/montagne/pb040049.webp"
+  to = "/img/gallery/montagne/foret-montagne-brume-matinale.webp"
+  status = 301
+
+[[redirects]]
+  from = "/img/gallery/faune/pb040150.webp"
+  to = "/img/gallery/faune/jeune-bouquetin-montagne.webp"
+  status = 301
+
+[[redirects]]
+  from = "/img/gallery/architecture/pa280396.webp"
+  to = "/img/gallery/architecture/clocher-patrimoine-alpin-automne.webp"
+  status = 301
+
+[[redirects]]
+  from = "/img/gallery/flore/pa240113.webp"
+  to = "/img/gallery/flore/fleur-jaune-paroi-rocheuse.webp"
+  status = 301

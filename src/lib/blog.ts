@@ -29,3 +29,51 @@ export function formatDate(date: string) {
     timeZone: 'UTC',
   }).format(new Date(`${date}T00:00:00Z`))
 }
+
+type EditorialPost = PostSummary & {
+  draft?: boolean
+  featured?: boolean
+}
+
+export function publishedPosts<T extends EditorialPost>(posts: readonly T[]) {
+  return newestPosts(posts.filter((post) => !post.draft))
+}
+
+export function featuredPost<T extends EditorialPost>(posts: readonly T[]) {
+  return publishedPosts(posts).find((post) => post.featured)
+}
+// ======================================================
+// EDITORIAL 04 — Articles associés
+// ======================================================
+
+export const MAX_RELATED_POSTS = 3
+
+export function relatedPosts<T extends EditorialPost>(
+  posts: readonly T[],
+  currentPost: EditorialPost,
+) {
+  const currentCategories = new Set(currentPost.categories)
+
+  return publishedPosts(posts)
+    .filter((post) => post.slug !== currentPost.slug)
+
+    .map((post) => ({
+      post,
+      score: [...new Set(post.categories)].filter((category) =>
+        currentCategories.has(category),
+      ).length,
+    }))
+
+    .filter(({ score }) => score > 0)
+
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.post.date.localeCompare(a.post.date) ||
+        a.post.slug.localeCompare(b.post.slug),
+    )
+
+    .slice(0, MAX_RELATED_POSTS)
+
+    .map(({ post }) => post)
+}

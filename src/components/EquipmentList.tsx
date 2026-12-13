@@ -1,23 +1,27 @@
-
-import { useState } from 'react'
-import { equipmentGroups } from '@/lib/equipment'
-import type { EquipmentItem } from '@/lib/equipment'
-import ResponsiveImage from '@/components/ResponsiveImage'
+import { useState } from "react";
+import { equipmentGroups } from "@/lib/equipment";
+import type { EquipmentItem } from "@/lib/equipment";
+import ResponsiveImage from "@/components/ResponsiveImage";
 
 /* ========================================
    AU-DELÀ DES SOMMETS
    Equipment List — Emporter l'essentiel
    ======================================== */
 
-function EquipmentCard({ item }: { item: EquipmentItem }) {
-
+function EquipmentCard({
+  item,
+  loadImage,
+}: {
+  item: EquipmentItem;
+  loadImage: boolean;
+}) {
   // Destination prioritaire
-  const productUrl = item.affiliateUrl || item.manufacturerUrl
-  const isAffiliate = Boolean(item.affiliateUrl)
+  const productUrl = item.affiliateUrl || item.manufacturerUrl;
+  const isAffiliate = Boolean(item.affiliateUrl);
 
   const linkRel = isAffiliate
-    ? 'sponsored noopener noreferrer'
-    : 'noopener noreferrer'
+    ? "sponsored noopener noreferrer"
+    : "noopener noreferrer";
 
   // Photographie responsive
   const productImage = item.image ? (
@@ -32,75 +36,59 @@ function EquipmentCard({ item }: { item: EquipmentItem }) {
       loading="lazy"
       decoding="async"
     />
-  ) : null
+  ) : null;
 
   return (
-    <li className={`equipment-item${item.image ? ' equipment-item--illustrated' : ''}`}>
-
+    <li
+      className={`equipment-item${item.image ? " equipment-item--illustrated" : ""}`}
+    >
       {/* Photographie du matériel */}
 
-      {item.image && (
+      {item.image && loadImage && (
         <div className="equipment-image">
-
           {productUrl ? (
             <a
               className="equipment-image-link"
               href={productUrl}
               target="_blank"
               rel={linkRel}
-              aria-label={`Découvrir ${[item.name, item.brand, item.model].filter(Boolean).join(' ')}${isAffiliate ? ' (lien affilié)' : ''} — nouvel onglet`}
+              aria-label={`Découvrir ${[item.name, item.brand, item.model].filter(Boolean).join(" ")}${isAffiliate ? " (lien affilié)" : ""} — nouvel onglet`}
             >
               {productImage}
             </a>
           ) : (
             productImage
           )}
-
         </div>
       )}
 
       {/* Informations du matériel */}
 
       <div className="equipment-copy">
+        {item.family && <span className="equipment-family">{item.family}</span>}
 
-        {item.family && (
-          <span className="equipment-family">
-            {item.family}
-          </span>
-        )}
-
-        <strong className="equipment-name">
-          {item.name}
-        </strong>
+        <strong className="equipment-name">{item.name}</strong>
 
         {(item.brand || item.model) && (
           <span className="equipment-model">
-            {[item.brand, item.model].filter(Boolean).join(' — ')}
+            {[item.brand, item.model].filter(Boolean).join(" — ")}
           </span>
         )}
 
         {item.description && (
-          <span className="equipment-description">
-            {item.description}
-          </span>
+          <span className="equipment-description">{item.description}</span>
         )}
 
         {item.weight !== undefined && (
-          <span className="equipment-weight">
-            Poids : {item.weight} g
-          </span>
+          <span className="equipment-weight">Poids : {item.weight} g</span>
         )}
 
         {item.experience && (
-          <span className="equipment-experience">
-            {item.experience}
-          </span>
+          <span className="equipment-experience">{item.experience}</span>
         )}
 
         {item.partnership && (
-          <span className="equipment-partnership">
-            {item.partnership}
-          </span>
+          <span className="equipment-partnership">{item.partnership}</span>
         )}
 
         {/* Lien unique vers le matériel */}
@@ -112,16 +100,15 @@ function EquipmentCard({ item }: { item: EquipmentItem }) {
               href={productUrl}
               target="_blank"
               rel={linkRel}
-              aria-label={`Découvrir le matériel : ${[item.name, item.brand, item.model].filter(Boolean).join(' ')}${isAffiliate ? ' (lien affilié)' : ''} — nouvel onglet`}
+              aria-label={`Découvrir le matériel : ${[item.name, item.brand, item.model].filter(Boolean).join(" ")}${isAffiliate ? " (lien affilié)" : ""} — nouvel onglet`}
             >
-              Découvrir le matériel{isAffiliate ? ' (lien affilié)' : ''} ↗
+              Découvrir le matériel{isAffiliate ? " (lien affilié)" : ""} ↗
             </a>
           </div>
         )}
-
       </div>
     </li>
-  )
+  );
 }
 
 /* ========================================
@@ -129,31 +116,24 @@ function EquipmentCard({ item }: { item: EquipmentItem }) {
    ======================================== */
 
 export default function EquipmentList() {
-
-  const [opened, setOpened] = useState<Record<string, boolean>>({})
+  const [opened, setOpened] = useState<Record<string, boolean>>({});
 
   return (
     <div className="gear-list">
-
       {equipmentGroups.map((group, index) => (
-
         <details
           key={group.id}
           onToggle={(event) => {
-            const isOpen = event.currentTarget.open
+            const isOpen = event.currentTarget.open;
 
             setOpened((previous) => ({
               ...previous,
               [group.id]: isOpen,
-            }))
+            }));
           }}
         >
-
           <summary>
-
-            <span className="micro">
-              {String(index + 1).padStart(2, '0')}
-            </span>
+            <span className="micro">{String(index + 1).padStart(2, "0")}</span>
 
             <span>{group.title}</span>
 
@@ -170,24 +150,19 @@ export default function EquipmentList() {
             >
               <path d="M12 5v14M5 12h14" />
             </svg>
-
           </summary>
 
-          {opened[group.id] && (
-            <ul className="equipment-items">
-              {group.items.map((item) => (
-                <EquipmentCard
-                  key={item.id}
-                  item={item}
-                />
-              ))}
-            </ul>
-          )}
-
+          <ul className="equipment-items">
+            {group.items.map((item) => (
+              <EquipmentCard
+                key={item.id}
+                item={item}
+                loadImage={Boolean(opened[group.id])}
+              />
+            ))}
+          </ul>
         </details>
-
       ))}
-
     </div>
-  )
+  );
 }

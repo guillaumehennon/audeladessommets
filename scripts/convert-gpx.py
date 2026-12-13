@@ -3,6 +3,7 @@ import json
 import math
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from gpx_statistics import calculate_statistics
 
 ROOT = Path(__file__).resolve().parent.parent / 'public' / 'gpx'
 
@@ -55,6 +56,16 @@ def convert(source):
         raise ValueError('No usable track or route')
     geometry = {'type':'LineString','coordinates':lines[0]} if len(lines)==1 else {'type':'MultiLineString','coordinates':lines}
     result = {'type':'FeatureCollection','features':[{'type':'Feature','properties':{},'geometry':geometry}]}
+    statistics = calculate_statistics(groups)
+    stats_target = source.with_suffix('.stats.json')
+    stats_target.write_text(
+        json.dumps(
+            statistics,
+            separators=(',', ':'),
+            allow_nan=False
+        ),
+        encoding='utf-8'
+    )
     target = source.with_suffix('.geojson')
     target.write_text(json.dumps(result,separators=(',',':'),allow_nan=False),encoding='utf-8')
     print(f'{source.name}: {total} -> {sum(map(len,lines))} points; {target.stat().st_size} bytes')
