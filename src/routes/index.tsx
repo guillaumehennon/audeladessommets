@@ -89,7 +89,7 @@ function Roadbook() {
           width={2048}
           height={1536}
           maxWidth={1376}
-          quality={85}
+          quality={75}
           sizes="(max-width: 640px) 1030px, 100vw"
           loading="eager"
           fetchPriority="high"

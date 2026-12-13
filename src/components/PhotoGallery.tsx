@@ -79,11 +79,11 @@ export default function PhotoGallery() {
                 width={photo.width}
                 height={photo.height}
                 style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
-                maxWidth={1280}
-                quality={85}
+                maxWidth={960}
+                quality={75}
                 loading="lazy"
                 decoding="async"
-                sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 380px"
+                sizes="(max-width: 640px) 89vw, (max-width: 1000px) 44vw, 395px"
               />
 
               <span className="zoom-button" aria-hidden="true">
