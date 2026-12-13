@@ -1,4 +1,3 @@
-
 [build]
   command = "pnpm run build"
   publish = "dist/client"
@@ -11,7 +10,6 @@
   command = "npm run dev"
   targetPort = 3000
   port = 8888
-
 
 # SEO - Redirections des photographies renommees
 
@@ -33,4 +31,487 @@
 [[redirects]]
   from = "/img/gallery/flore/pa240113.webp"
   to = "/img/gallery/flore/fleur-jaune-paroi-rocheuse.webp"
+  status = 301
+
+# Migration WordPress - Articles
+
+[[redirects]]
+  from = "/on-a-roule-sur-la-terre/"
+  to = "/posts/on-a-roule-sur-la-terre"
+  status = 301
+
+[[redirects]]
+  from = "/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/"
+  to = "/posts/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne"
+  status = 301
+
+[[redirects]]
+  from = "/mon-tour-du-mont-blanc-en-7-jours-carnet-de-route-dune-aventure-automnale/"
+  to = "/posts/mon-tour-du-mont-blanc-en-7-jours-carnet-de-route-dune-aventure-automnale"
+  status = 301
+
+[[redirects]]
+  from = "/mon-tour-du-mont-blanc-jour-2-du-refuge-de-balme-au-rifugio-elisabetta/"
+  to = "/posts/mon-tour-du-mont-blanc-jour-2-du-refuge-de-balme-au-rifugio-elisabetta"
+  status = 301
+
+[[redirects]]
+  from = "/mon-tour-du-mont-blanc-jour-3-du-rifugio-elisabetta-au-refuge-walter-bonatti/"
+  to = "/posts/mon-tour-du-mont-blanc-jour-3-du-rifugio-elisabetta-au-refuge-walter-bonatti"
+  status = 301
+
+[[redirects]]
+  from = "/mon-tour-du-mont-blanc-jour-4-du-refuge-walter-bonatti-a-la-fouly/"
+  to = "/posts/mon-tour-du-mont-blanc-jour-4-du-refuge-walter-bonatti-a-la-fouly"
+  status = 301
+
+[[redirects]]
+  from = "/mon-tour-du-mont-blanc-jour-5-de-la-fouly-a-champex-lac/"
+  to = "/posts/mon-tour-du-mont-blanc-jour-5-de-la-fouly-a-champex-lac"
+  status = 301
+
+[[redirects]]
+  from = "/mon-tour-du-mont-blanc-jour-6-de-champex-lac-a-trient/"
+  to = "/posts/mon-tour-du-mont-blanc-jour-6-de-champex-lac-a-trient"
+  status = 301
+
+[[redirects]]
+  from = "/mon-tour-du-mont-blanc-jour-7-de-trient-a-chamonix/"
+  to = "/posts/mon-tour-du-mont-blanc-jour-7-de-trient-a-chamonix"
+  status = 301
+
+# Migration WordPress - Pages
+
+[[redirects]]
+  from = "/accueil/"
+  to = "/#a-propos"
+  status = 301
+
+[[redirects]]
+  from = "/contact/"
+  to = "/#contact"
+  status = 301
+
+[[redirects]]
+  from = "/blog/"
+  to = "/carnets"
+  status = 301
+
+[[redirects]]
+  from = "/aventures/"
+  to = "/#traces"
+  status = 301
+
+[[redirects]]
+  from = "/lectures/"
+  to = "/posts/on-a-roule-sur-la-terre"
+  status = 301
+
+[[redirects]]
+  from = "/liste-de-materiel/"
+  to = "/#materiel"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/"
+  to = "/#galerie"
+  status = 301
+
+# Migration WordPress - Photographies
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6242.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/soleil-vallee-alpine-tmb.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6232.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-automnal-versant-italien.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6223-1.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/couleurs-automne-massif-mont-blanc.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6217.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/panorama-glacier-versant-italien.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6214.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/montagnes-enneigees-versant-italien.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6190.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/architecture-traditionnelle-village-italien.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6181.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/ruelle-pierre-village-italien.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6178.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/descente-vers-vallee-italienne.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6166.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-ensoleille-val-veny.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6158-1.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/reflet-montagnes-lac-combal.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6155.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/melezes-automne-val-veny.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6136.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/glacier-proche-refuge-elisabetta.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6137.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/refuge-elisabetta-tour-mont-blanc.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6140.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/facade-pierre-refuge-elisabetta.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6125.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/torrent-vallee-alpine.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6114.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/piste-montagne-sous-les-nuages.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6109.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/versant-herbeux-brume-altitude.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6094.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/crete-rocheuse-sommets-enneiges.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6086.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-altitude-brouillard.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6075.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/protection-pluie-randonnee-tmb.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6067.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/alpage-foret-dans-la-brume.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6051_SnapseedCopy.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/chalets-alpage-sous-les-nuages.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6048_SnapseedCopy.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/portrait-randonneur-tmb-octobre.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6038_SnapseedCopy.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/lumiere-automnale-foret-alpine.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6029.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6335.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/granges-traditionnelles-valais.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6331.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/village-alpin-valais-suisse.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6327.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-forestier-valais.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6323.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/vallee-alpine-matin-froid.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6313.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/alpage-ensoleille-montagnes-suisses.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6307.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/torrent-rocheux-foret-melezes.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6296.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-alpage-grand-col-ferret.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6294.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/randonneur-frontiere-grand-col-ferret.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6287.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/vallee-ensoleillee-vers-col-ferret.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6279.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/torrent-val-ferret-italien.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6274.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/portrait-randonneur-matin-froid.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6266.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-automnal-val-ferret.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6261.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-proche-refuge-walter-bonatti.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6474.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sommets-enneiges-entre-les-melezes.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6469.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-forestier-racines-rochers.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6465.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-enneige-col-balme.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6490.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/chamois-versant-enneige.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6445.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/bivouac-trient-tente-big-agnes.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6440.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-melezes-dores-valais.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6435.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/randonneur-foret-automnale.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6432.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/lumiere-soleil-sentier-alpin.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6427.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/torrent-rocheux-montagne.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6224.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/tour-mont-blanc-automne-versant-italien.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6080.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/paysage-alpin-brume-tour-mont-blanc.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6160.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/lac-combal-reflet-massif-mont-blanc.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/IMG_6424.jpeg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/barques-lac-champex-automne.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/PA280397_1_DxO.jpg"
+  to = "/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/chapelle-anglaise-chamonix-automne.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/09/on-a-roule-sur-la-terre.jpg"
+  to = "/img/articles/on-a-roule-sur-la-terre/voyage-aventure-tour-monde-velo.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/on-a-roule-sur-la-terre.jpg"
+  to = "/img/articles/on-a-roule-sur-la-terre/livre-on-a-roule-sur-la-terre.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/12/on-a-roule-sur-la-terre.jpg"
+  to = "/img/articles/on-a-roule-sur-la-terre/livre-on-a-roule-sur-la-terre.webp"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/09/on-a-roule-sur-la-terre-1.jpg"
+  to = "/img/articles/on-a-roule-sur-la-terre/voyage-aventure-tour-monde-velo.webp"
+  status = 301
+
+# Migration WordPress - GPX
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/Tour-du-Mont-Blanc-etape-01.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-01.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-etape-01.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-01.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/gpx/Tour-du-Mont-Blanc-etape-01-1.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-01.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/Tour-du-Mont-Blanc-etape-02.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-02.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-etape-02.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-02.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/gpx/Tour-du-Mont-Blanc-etape-02.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-02.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/Tour-du-Mont-Blanc-etape-03.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-03.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-etape-03.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-03.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/gpx/Tour-du-Mont-Blanc-etape-03.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-03.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/Tour-du-Mont-Blanc-etape-04.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-04.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-etape-04.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-04.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/gpx/Tour-du-Mont-Blanc-etape-04.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-04.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/Tour-du-Mont-Blanc-etape-05.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-05.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-etape-05.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-05.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/gpx/Tour-du-Mont-Blanc-etape-05.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-05.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/Tour-du-Mont-Blanc-etape-06.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-06.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-etape-06.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-06.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/gpx/Tour-du-Mont-Blanc-etape-06.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-06.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/2026/11/Tour-du-Mont-Blanc-etape-07.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-07.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-etape-07.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-07.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/gpx/Tour-du-Mont-Blanc-etape-07.gpx"
+  to = "/gpx/tour-du-mont-blanc-etape-07.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/Tour-du-Mont-Blanc-parcours-et-trace-gpx-complete.gpx"
+  to = "/gpx/tour-du-mont-blanc.gpx"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/uploads/rfcc-gpx/suuntoapp-Hiking-2026-11-07T06-29-43Z-route.gpx"
+  to = "/gpx/randonnee-berard-loriaz.gpx"
   status = 301
