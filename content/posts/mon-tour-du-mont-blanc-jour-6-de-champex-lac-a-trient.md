@@ -13,7 +13,7 @@ draft: false
 
 ## Jour 6 — De Champex-Lac à Trient : retrouver le soleil et le plaisir de marcher
 
-## 14 octobre 2026 — Environ 18,1 km — D+ 758 m
+<p class="article-stage-meta">14 octobre 2026 — Environ 18,1 km — D+ 758 m</p>
 
 ![Piste d’altitude bordée de neige sous un ciel bleu](/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-enneige-col-balme.webp "Les conditions automnales en altitude.")
 
@@ -23,7 +23,7 @@ Les températures restent fraîches, mais après une bonne nuit de sommeil, je m
 
 La fatigue accumulée au cours des journées précédentes semble s'être atténuée. Je retrouve enfin de bonnes sensations et, surtout, l'envie de profiter pleinement de cette nouvelle étape.
 
-## Une belle traversée des montagnes suisses
+### Une belle traversée des montagnes suisses
 
 Je reprends mon itinéraire en direction du col de la Forclaz.
 
@@ -41,7 +41,7 @@ Une fréquentation incroyablement faible pour un itinéraire aussi populaire !
 
 Cette tranquillité fait partie des raisons qui m'ont poussé à entreprendre cette aventure en octobre. Pouvoir avancer pendant de longues heures sans rencontrer d'autres randonneurs, écouter les sons de la nature et contempler les paysages à mon rythme est un véritable privilège.
 
-## La descente vers Trient
+### La descente vers Trient
 
 Après avoir rejoint le secteur du col de la Forclaz, j'entame la descente en direction de Trient.
 
@@ -53,7 +53,7 @@ Je trouve assez facilement l'aire de bivouac autorisée où je vais passer ma de
 
 Après plusieurs journées d'itinérance et quelques bivouacs plus éprouvants que prévu, je suis heureux de pouvoir m'installer dans un endroit aussi agréable.
 
-## Mon dernier bivouac, seul face aux montagnes
+### Mon dernier bivouac, seul face aux montagnes
 
 L'emplacement est tout simplement parfait.
 

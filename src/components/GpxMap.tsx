@@ -23,11 +23,36 @@ export default function GpxMap({ file, selectedPoint, profile }: Props) {
   const positionMarker = useRef<import("leaflet").CircleMarker | null>(null);
   const recenter = useRef<(() => void) | null>(null);
   const [ready, setReady] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
+  const [nearViewport, setNearViewport] = useState(false);
   const [status, setStatus] = useState("");
 
+  // Chargement differe a proximite de la zone visible
   useEffect(() => {
-    if (!open || !container.current) return;
+    if (!open || nearViewport || !container.current) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(container.current);
+
+    return () => observer.disconnect();
+  }, [open, nearViewport]);
+
+  useEffect(() => {
+    if (!open || !nearViewport || !container.current) return;
     const element = container.current;
     const controller = new AbortController();
     let map: import("leaflet").Map | undefined;
@@ -48,6 +73,15 @@ export default function GpxMap({ file, selectedPoint, profile }: Props) {
         const data = await response.json();
         if (cancelled || controller.signal.aborted) return;
         map = L.map(element, { scrollWheelZoom: false });
+
+        // Zoom a la molette apres interaction volontaire
+        map.on("click", () => {
+          map?.scrollWheelZoom.enable();
+        });
+
+        map.on("mouseout", () => {
+          map?.scrollWheelZoom.disable();
+        });
         const standard = L.tileLayer(
           "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
           {
@@ -180,7 +214,7 @@ export default function GpxMap({ file, selectedPoint, profile }: Props) {
         console.error("GpxMap cleanup:", error);
       }
     };
-  }, [open, file]);
+  }, [open, file, nearViewport]);
 
   // Coloration selon la pente moyenne entre deux points
   useEffect(() => {
@@ -333,7 +367,9 @@ export default function GpxMap({ file, selectedPoint, profile }: Props) {
               </div>
             </div>
           )}
-          <p role="status">{status}</p>
+          <p role="status">
+            {nearViewport ? status : "La carte se chargera automatiquement…"}
+          </p>
         </>
       )}
     </div>

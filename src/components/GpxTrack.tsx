@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GpxMap from "@/components/GpxMap";
 import GpxElevation from "@/components/GpxElevation";
 import type { GpxProfilePoint } from "@/components/GpxElevation";
@@ -28,12 +28,41 @@ function meters(value: number | null, prefix = "") {
 }
 
 export default function GpxTrack({ file, title, duration }: Props) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
+
+  useEffect(() => {
+    const element = trackRef.current;
+    if (!element) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
   const [stats, setStats] = useState<GpxStatistics | null>(null);
   const [failed, setFailed] = useState(false);
   const [selectedPoint, setSelectedPoint] =
     useState<GpxProfilePoint | null>(null);
 
   useEffect(() => {
+    if (!nearViewport) return;
+
     const controller = new AbortController();
 
     setStats(null);
@@ -63,7 +92,7 @@ export default function GpxTrack({ file, title, duration }: Props) {
     void load();
 
     return () => controller.abort();
-  }, [file]);
+  }, [file, nearViewport]);
 
   const items = stats ? [
     { label: "Distance", value: `${format.format(stats.distanceKm)} km` },
@@ -75,7 +104,7 @@ export default function GpxTrack({ file, title, duration }: Props) {
   ] : [];
 
   return (
-    <div className="gpx-track" aria-label={`Itinéraire — ${title}`}>
+    <div ref={trackRef} className="gpx-track" aria-label={`Itinéraire — ${title}`}>
       {stats ? (
         <div className="track-stats">
           {items.map((item) => (

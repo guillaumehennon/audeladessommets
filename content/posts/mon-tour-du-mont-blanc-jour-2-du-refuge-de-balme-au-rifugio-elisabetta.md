@@ -13,7 +13,7 @@ draft: false
 
 ## Jour 2 — Du refuge de Balme au Rifugio Elisabetta : neige, vent et grésil
 
-## 10 octobre 2026 — Environ 26,5 km — D+ 1 847 m
+<p class="article-stage-meta">10 octobre 2026 — Environ 26,5 km — D+ 1 847 m</p>
 
 ![Sommets et forêt se reflétant dans une eau calme](/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/reflet-montagnes-lac-combal.webp "Les reflets du Val Veny.")
 
@@ -25,7 +25,7 @@ La veille au soir, nous étions finalement trois randonneurs à bivouaquer à pr
 
 Mais loin de me déranger, cette solitude renforce mon envie de me rapprocher de la nature, de m'imprégner de l'atmosphère des montagnes et de vivre pleinement cette aventure.
 
-## Une atmosphère spectaculaire en altitude
+### Une atmosphère spectaculaire en altitude
 
 Au fur et à mesure de mon ascension vers le col de la Croix du Bonhomme, la neige fait son apparition sur les sentiers. Le paysage devient plus austère, presque hivernal par endroits, tandis que le vent balaie les reliefs.
 
@@ -41,7 +41,7 @@ Après plusieurs heures passées dans le froid et l'humidité, cette lumière me
 
 Je prends quelques instants pour apprécier le spectacle avant de reprendre tranquillement mon chemin.
 
-## Une pause aux Chapieux
+### Une pause aux Chapieux
 
 Je poursuis ensuite ma descente vers Les Chapieux.
 
@@ -59,7 +59,7 @@ Aux Chapieux, je profite de mon passage pour faire une pause déjeuner et repren
 
 Il me reste encore une ascension importante : celle du **col de la Seigne**, qui marque le passage de la France vers l'Italie.
 
-## Le col de la Seigne dans la tourmente
+### Le col de la Seigne dans la tourmente
 
 Pendant la montée vers le col de la Seigne, les conditions météorologiques commencent à se dégrader.
 

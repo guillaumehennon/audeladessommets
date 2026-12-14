@@ -128,6 +128,61 @@ export function carnetsStructuredData(description: string) {
     ],
   }
 }
+// Données structurées de la bibliothèque GPX
+export function itinerairesStructuredData(description: string) {
+  const url = canonicalUrl('/itineraires')
+
+  return {
+    '@context': 'https://schema.org',
+
+    '@graph': [
+      personSchema(),
+      websiteSchema(),
+
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: 'Les itinéraires',
+        description,
+        inLanguage: siteLanguage,
+
+        isPartOf: {
+          '@id': websiteId,
+        },
+
+        author: {
+          '@id': authorId,
+        },
+
+        breadcrumb: {
+          '@id': `${url}#breadcrumb`,
+        },
+      },
+
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Accueil',
+            item: canonicalUrl('/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Les itinéraires',
+            item: url,
+          },
+        ],
+      },
+    ],
+  }
+}
+
 // Données structurées d'un article
 export function postStructuredData(post: StructuredPost) {
   const url = postUrl(post.slug)

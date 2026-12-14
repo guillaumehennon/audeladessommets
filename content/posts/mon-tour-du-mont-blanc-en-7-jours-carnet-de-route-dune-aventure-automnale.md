@@ -45,7 +45,7 @@ Voici le récit de mes sept journées autour du massif du Mont-Blanc, entre pays
 
 ## Jour 1 — Des Houches au refuge de Balme : le début de l’aventure
 
-## 9 octobre 2026 — Environ 30,3 km — D+ 1 980 m
+<p class="article-stage-meta">9 octobre 2026 — Environ 30,3 km — D+ 1 980 m</p>
 
 ![Randonneur sous l’arche de départ du Tour du Mont-Blanc aux Houches](/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp "Le départ de sept jours d’itinérance.")
 
@@ -61,7 +61,7 @@ Je prends tout de même le temps d'immortaliser mon passage sous l'arche du Tour
 
 Une dernière photo, quelques ajustements sur le sac à dos, et me voilà enfin en marche !
 
-## La variante du col du Tricot
+### La variante du col du Tricot
 
 Pour cette première étape, je choisis d'emprunter la variante du col du Tricot.
 
@@ -73,7 +73,7 @@ Cette météo brumeuse donne également une atmosphère particulière aux paysag
 
 Au fil des heures, les premiers kilomètres s'accumulent. Je prends progressivement mes marques avec le poids du sac, mon rythme de marche et les sensations propres à une itinérance de plusieurs jours.
 
-## Mon premier bivouac près du refuge de Balme
+### Mon premier bivouac près du refuge de Balme
 
 En fin de journée, je rejoins le secteur du refuge de Balme pour installer mon premier bivouac, sur un emplacement autorisé.
 

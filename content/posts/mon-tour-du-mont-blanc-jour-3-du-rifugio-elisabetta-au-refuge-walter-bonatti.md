@@ -13,7 +13,7 @@ draft: false
 
 ## Jour 3 — Du Rifugio Elisabetta au refuge Walter Bonatti : les couleurs extraordinaires du versant italien
 
-## 11 octobre 2026 — Environ 29,7 km — D+ 1 532 m
+<p class="article-stage-meta">11 octobre 2026 — Environ 29,7 km — D+ 1 532 m</p>
 
 ![Refuge en pierre face aux sommets rocheux et aux glaciers du massif du Mont-Blanc](/img/articles/mon-tour-du-mont-blanc-jour-3-du-rifugio-elisabetta-au-refuge-walter-bonatti/refuge-walter-bonatti-val-ferret.webp "Le refuge Walter Bonatti face à l’immensité du massif.")
 
@@ -23,7 +23,7 @@ Après deux longues étapes, les jambes sont plus lourdes et les efforts demande
 
 Mais le versant italien du Tour du Mont-Blanc s'apprête à m'offrir certains des plus beaux paysages de cette aventure.
 
-## Une montagne aux couleurs de l'automne
+### Une montagne aux couleurs de l'automne
 
 Dès les premiers kilomètres, les paysages sont absolument magnifiques.
 
@@ -41,7 +41,7 @@ Malgré la fatigue, difficile de résister à l'envie de m'arrêter régulièrem
 
 À ce moment-là, les kilomètres passent presque au second plan.
 
-## Courmayeur, une belle découverte
+### Courmayeur, une belle découverte
 
 Après avoir franchi les hauteurs qui dominent le Val Veny, j'entame la descente en direction de Courmayeur.
 
@@ -59,7 +59,7 @@ Car la journée est encore loin d'être terminée.
 
 Une nouvelle difficulté m'attend : la longue ascension vers le refuge Bertone.
 
-## Une ascension éprouvante vers le refuge Bertone
+### Une ascension éprouvante vers le refuge Bertone
 
 Après la descente vers Courmayeur, reprendre de l'altitude demande un effort considérable.
 
@@ -79,7 +79,7 @@ Cette traversée offre des vues remarquables sur les sommets et les vallées env
 
 **Cette portion restera sans aucun doute l'un de mes passages préférés de tout le Tour du Mont-Blanc.**
 
-## Une nuit au refuge Walter Bonatti
+### Une nuit au refuge Walter Bonatti
 
 J'arrive finalement au refuge Walter Bonatti, épuisé, mais particulièrement heureux de cette journée.
 

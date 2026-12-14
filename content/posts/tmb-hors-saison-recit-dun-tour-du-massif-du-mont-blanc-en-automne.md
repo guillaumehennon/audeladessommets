@@ -336,6 +336,20 @@ J'ai également profité de certaines traversées de villages pour compléter me
 
 Ces moments simples font aussi partie du plaisir du bivouac. En octobre, il est préférable de préparer ses possibilités de ravitaillement à l'avance et de ne pas supposer que les commerces, restaurants ou refuges seront ouverts.
 
+## Le Tour du Mont-Blanc : carte et trace GPX complète
+
+Retrouvez l'intégralité de mon Tour du Mont-Blanc réalisé en sept jours, du 9 au 15 octobre 2026, des Houches jusqu'à Chamonix.
+
+Cette carte interactive permet d'explorer mon itinéraire à travers la France, l'Italie et la Suisse, de consulter le profil altimétrique et de télécharger gratuitement la trace GPX complète de cette aventure automnale.
+
+:::gpx
+title: Tour du Mont-Blanc — Itinéraire complet
+file: tour-du-mont-blanc
+duration: 7 jours
+:::
+
+Cette trace correspond à mon itinéraire personnel. Avant de partir, vérifiez les conditions météorologiques, l'enneigement et l'accessibilité des sentiers, puis adaptez votre parcours à votre expérience.
+
 ## Ce que mon premier Tour du Mont-Blanc m'a appris
 
 Lorsque je suis parti des Houches le 9 octobre, je savais que j'allais vivre une aventure exigeante. Mais je ne mesurais pas encore tout ce que ces sept journées allaient m'apporter. J'ai découvert des paysages extraordinaires, traversé trois pays, affronté des conditions météorologiques très différentes et vécu des rencontres inoubliables avec la faune alpine.

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { films, imageUrl, pictures, tracks } from "@/lib/roadbook";
+import { tracks } from "@/lib/roadbook";
 import GpxTrack from "@/components/GpxTrack";
 import PhotoGallery from "@/components/PhotoGallery";
 import EquipmentList from "@/components/EquipmentList";
@@ -34,21 +34,10 @@ function SectionLabel({ children }: { children: ReactNode }) {
   return <p className="section-label">{children}</p>;
 }
 
-type Media =
-  | { kind: "picture"; item: (typeof pictures)[number] }
-  | { kind: "film"; item: (typeof films)[number] };
-
 function Roadbook() {
-  const [media, setMedia] = useState<Media | null>(null);
   const [formState, setFormState] = useState<
     "idle" | "pending" | "sent" | "error"
   >("idle");
-  const dialog = useRef<HTMLDialogElement>(null);
-
-  function showMedia(next: Media) {
-    setMedia(next);
-    dialog.current?.showModal();
-  }
 
   async function submitContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -181,42 +170,78 @@ function Roadbook() {
                 Histoires en <em>images.</em>
               </h2>
             </div>
-            <p>Deux mini-films illustrés pour donner le ton du carnet.</p>
+            <p>Des aventures à vivre en images, entre montagne et vie nomade.</p>
           </div>
-          <div className="films-grid">
-            {films.map((item, index) => (
-              <article className="film-card" key={item.file}>
-                <button
-                  className="media-button film-preview"
-                  onClick={() => showMedia({ kind: "film", item })}
-                  aria-label={`Lire : ${item.title}`}
-                >
-                  <ResponsiveImage
-                    src={`/img/${item.image.file}.webp`}
-                    alt=""
-                    width={
-                      getImageDimensions(`/img/${item.image.file}.webp`)?.width
-                    }
-                    height={
-                      getImageDimensions(`/img/${item.image.file}.webp`)?.height
-                    }
-                    maxWidth={820}
-                    quality={75}
-                    sizes="(max-width: 850px) 90vw, 45vw"
-                    loading="lazy"
-                  />
-                  <span className="play-button">
-                    <Icon name="play" />
-                  </span>
-                  <span className="media-badge">Film illustré</span>
-                </button>
-                <p className="micro">
-                  0{index + 1} / {item.theme}
+          <article className="featured-film">
+            <div className="featured-film-cover">
+              <ResponsiveImage
+                src="/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp"
+                alt="Guillaume au départ du Tour du Mont-Blanc sous l’arche des Houches"
+                width={getImageDimensions("/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp")?.width}
+                height={getImageDimensions("/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp")?.height}
+                maxWidth={1920}
+                quality={80}
+                sizes="(max-width: 640px) 90vw, (max-width: 1400px) 89vw, 1232px"
+                loading="lazy"
+              />
+
+              <span className="featured-film-status" lang="en">
+                Coming soon
+              </span>
+
+              <div className="featured-film-overlay">
+                <p className="micro">Un film Au-delà des sommets</p>
+                <h3>
+                  Tour du<br />
+                  Mont-Blanc
+                  <em>L’aventure hors saison.</em>
+                </h3>
+                <p className="featured-film-stats">
+                  7 jours · 167 km · 3 pays
                 </p>
-                <h3>{item.title}</h3>
-              </article>
-            ))}
-          </div>
+                <p className="featured-film-season">Automne 2026</p>
+              </div>
+
+              <span className="featured-film-play" aria-hidden="true">
+                <Icon name="play" />
+              </span>
+
+              <div className="featured-film-controls" aria-hidden="true">
+                <div className="featured-film-timeline" />
+                <div className="featured-film-controls-row">
+                  <Icon name="play" />
+                  <span>0:00 / --:--</span>
+                  <span className="featured-film-controls-status">
+                    Prochainement
+                  </span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div className="featured-film-details">
+              <div>
+                <p className="micro">01 / Documentaire d’aventure</p>
+                <p className="featured-film-description">
+                  Sept jours en autonomie autour du massif du Mont-Blanc.
+                  Entre bivouacs, couleurs automnales et premiers paysages
+                  enneigés, découvrez prochainement cette aventure
+                  hors saison sur YouTube.
+                </p>
+              </div>
+
+              <a
+                className="button button-gold"
+                href="https://www.youtube.com/@audeladessommets"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                S’abonner à ma chaîne YouTube <Icon name="arrow" />
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -287,6 +312,13 @@ function Roadbook() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div style={{ marginTop: "32px", textAlign: "center" }}>
+          <Link className="button button-gold" to="/itineraires">
+            Explorer tous les itinéraires
+            <Icon name="arrow" />
+          </Link>
         </div>
 
         <p className="track-disclaimer">
@@ -421,56 +453,6 @@ function Roadbook() {
 
       <BackToTop />
 
-      <dialog
-        ref={dialog}
-        className="media-dialog"
-        aria-labelledby="dialog-title"
-        onClose={() => setMedia(null)}
-      >
-        <div className="dialog-inner">
-          <div className="dialog-header">
-            <h2 id="dialog-title">{media?.item.title || "Aperçu du média"}</h2>
-
-            <button
-              className="dialog-close"
-              aria-label="Fermer"
-              onClick={() => dialog.current?.close()}
-            >
-              <Icon name="close" />
-            </button>
-          </div>
-
-          {media?.kind === "picture" && (
-            <ResponsiveImage
-              src={`/img/${media.item.file}.webp`}
-              alt={media.item.alt}
-              width={getImageDimensions(`/img/${media.item.file}.webp`)?.width}
-              height={
-                getImageDimensions(`/img/${media.item.file}.webp`)?.height
-              }
-              maxWidth={1264}
-              quality={90}
-              sizes="90vw"
-              loading="eager"
-            />
-          )}
-
-          {media?.kind === "film" && (
-            <video
-              key={media.item.file}
-              controls
-              playsInline
-              autoPlay
-              muted
-              poster={imageUrl(media.item.image.file, 960)}
-              src={`/video/${media.item.file}.mp4`}
-              aria-label={`${media.item.title}, montage illustré sans dialogue`}
-            >
-              Votre navigateur ne peut pas lire cette vidéo.
-            </video>
-          )}
-        </div>
-      </dialog>
     </div>
   );
 }

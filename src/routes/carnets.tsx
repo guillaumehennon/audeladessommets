@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { allPosts } from "content-collections";
+import { fetchPublishedPosts } from "@/lib/posts-api";
 
-import { featuredPost, publishedPosts, formatDate } from "@/lib/blog";
+import { featuredPost, formatDate } from "@/lib/blog";
 import { canonicalLink, canonicalUrl, socialMetadata } from "@/lib/seo";
 import { siteName } from "@/lib/site";
 
@@ -29,7 +29,7 @@ const filters = [
 ] as const;
 
 export const Route = createFileRoute("/carnets")({
-  loader: () => publishedPosts(allPosts),
+  loader: () => fetchPublishedPosts(),
 
   head: () => ({
     links: [canonicalLink("/carnets")],

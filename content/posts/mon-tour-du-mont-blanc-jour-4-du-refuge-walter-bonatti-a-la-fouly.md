@@ -13,7 +13,7 @@ draft: false
 
 ## Jour 4 — Du refuge Walter Bonatti à La Fouly : les Grandes Jorasses, les tétras-lyres et le Grand Col Ferret
 
-## 12 octobre 2026 — Environ 21,6 km — D+ 881 m
+<p class="article-stage-meta">12 octobre 2026 — Environ 21,6 km — D+ 881 m</p>
 
 ![Sentier longeant un torrent au milieu des paysages automnaux du versant italien](/img/articles/mon-tour-du-mont-blanc-jour-4-du-refuge-walter-bonatti-a-la-fouly/torrent-sentier-val-ferret-automne.webp "Les couleurs de l’automne sur les sentiers du Val Ferret.")
 
@@ -23,7 +23,7 @@ Avant de reprendre mon itinéraire, je prends le temps de bien me couvrir. Même
 
 Mais ce matin-là, le froid s'accompagne d'un spectacle absolument extraordinaire.
 
-## Un lever de soleil inoubliable sur les Grandes Jorasses
+### Un lever de soleil inoubliable sur les Grandes Jorasses
 
 Les premiers rayons du soleil viennent progressivement illuminer les sommets des Grandes Jorasses.
 
@@ -35,7 +35,7 @@ Ce sont précisément ces moments qui me donnent envie de parcourir la montagne 
 
 Le silence, la fraîcheur matinale et cette lumière si particulière donnent au paysage une atmosphère difficile à décrire.
 
-## Ma première rencontre avec les tétras-lyres
+### Ma première rencontre avec les tétras-lyres
 
 En poursuivant mon chemin, je vis une expérience totalement inattendue.
 
@@ -55,7 +55,7 @@ Bien entendu, rien n'est jamais garanti en montagne. Mais ces instants privilég
 
 **Observer la faune sauvage dans son milieu naturel, sans la déranger, fait partie des expériences les plus précieuses que l'on puisse vivre en montagne.**
 
-## Un vent violent au Grand Col Ferret
+### Un vent violent au Grand Col Ferret
 
 Je poursuis ensuite mon ascension en direction du **Grand Col Ferret**, qui marque la frontière entre l'Italie et la Suisse.
 
@@ -73,7 +73,7 @@ Dans ces conditions, impossible de s'attarder trop longtemps au sommet.
 
 Une fois correctement couvert, je reprends rapidement ma progression et bascule sur le versant suisse du Tour du Mont-Blanc.
 
-## Une descente difficile vers La Fouly
+### Une descente difficile vers La Fouly
 
 Après le franchissement du Grand Col Ferret, j'entame la descente en direction de La Fouly.
 

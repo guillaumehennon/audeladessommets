@@ -55,6 +55,7 @@ const CONFIG = {
       quality: 85,
       categories: [
         'sentiers',
+        'gravel-bikepacking',
         'photo-video',
         'van-life',
         'montagne',

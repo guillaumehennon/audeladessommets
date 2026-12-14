@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { allPosts } from "content-collections";
+import { fetchPostDetails } from "@/lib/posts-api";
 
-import { findPost, formatDate, relatedPosts } from "@/lib/blog";
+import { formatDate } from "@/lib/blog";
 import { siteName, siteAuthor } from "@/lib/site";
 import { postUrl, socialMetadata } from "@/lib/seo";
 import { postStructuredData } from "@/lib/structured-data";
@@ -19,10 +19,11 @@ import ArticleContent from "@/components/ArticleContent";
 import ArticleReadingProgress from "@/components/ArticleReadingProgress";
 
 export const Route = createFileRoute("/posts/$slug")({
-  loader: ({ params }) => findPost(allPosts, params.slug),
+  loader: ({ params }) => fetchPostDetails({ data: params.slug }),
 
-  head: ({ loaderData: post }) => {
-    if (!post) return {};
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const { post } = loaderData;
 
     const title = `${post.title} | ${siteName}`;
     const url = postUrl(post.slug);
@@ -81,8 +82,7 @@ export const Route = createFileRoute("/posts/$slug")({
 });
 
 function RouteComponent() {
-  const post = Route.useLoaderData();
-  const related = relatedPosts(allPosts, post);
+  const { post, related } = Route.useLoaderData();
   const coverDimensions = post.image
     ? getImageDimensions(post.image)
     : undefined;

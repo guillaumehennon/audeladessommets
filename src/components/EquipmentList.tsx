@@ -19,7 +19,12 @@ function EquipmentCard({
   const productUrl = item.affiliateUrl || item.manufacturerUrl;
   const isAffiliate = Boolean(item.affiliateUrl);
 
-  const linkRel = isAffiliate
+  const productLabel =
+    [item.brand, item.model].filter(Boolean).join(" ") || item.name;
+
+  const isSponsored = isAffiliate || item.sponsored === true;
+
+  const linkRel = isSponsored
     ? "sponsored noopener noreferrer"
     : "noopener noreferrer";
 
@@ -102,7 +107,7 @@ function EquipmentCard({
               rel={linkRel}
               aria-label={`Découvrir le matériel : ${[item.name, item.brand, item.model].filter(Boolean).join(" ")}${isAffiliate ? " (lien affilié)" : ""} — nouvel onglet`}
             >
-              Découvrir le matériel{isAffiliate ? " (lien affilié)" : ""} ↗
+              Découvrir : {productLabel}{isAffiliate ? " (lien affilié)" : ""} ↗
             </a>
           </div>
         )}
@@ -163,6 +168,12 @@ export default function EquipmentList() {
           </ul>
         </details>
       ))}
+
+      <p className="equipment-disclosure">
+        Certains liens peuvent être affiliés et me permettre de percevoir
+        une commission. Les collaborations commerciales sont clairement
+        identifiées sur les équipements concernés.
+      </p>
     </div>
   );
 }

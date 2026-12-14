@@ -43,6 +43,8 @@ export default function ResponsiveImage({
   return (
     <img
       {...props}
+      width={props.width ?? (props.height == null ? dimensions?.width : undefined)}
+      height={props.height ?? (props.width == null ? dimensions?.height : undefined)}
       src={getImageUrl(
         src,
         Math.min(960, effectiveMaxWidth),

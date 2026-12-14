@@ -1,9 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
-import { allPosts } from "content-collections";
+import { fetchCategoryPosts } from "@/lib/posts-api";
 
 import BlogPosts from "@/components/blog-posts";
-import { getCategories } from "@/lib/blog";
+
 import { siteName } from "@/lib/site";
 import { canonicalLink, canonicalUrl, socialMetadata } from "@/lib/seo";
 
@@ -13,14 +13,14 @@ export const Route = createFileRoute("/category/$category")({
   loader: async ({ params }) => {
     const category = params.category;
 
-    const posts = allPosts.filter((post) => post.categories.includes(category));
+    const { posts, categories } = await fetchCategoryPosts({ data: category });
 
     // Empêcher la génération de catégories inexistantes
     if (posts.length === 0) {
       throw notFound();
     }
 
-    return { category, posts };
+    return { category, posts, categories };
   },
 
   head: ({ loaderData }) => {
@@ -62,13 +62,13 @@ export const Route = createFileRoute("/category/$category")({
 });
 
 function RouteComponent() {
-  const { category, posts } = Route.useLoaderData();
+  const { category, posts, categories } = Route.useLoaderData();
 
   return (
     <BlogPosts
       title={category}
       posts={posts}
-      categories={getCategories(allPosts)}
+      categories={categories}
       selectedCategory={category}
     />
   );

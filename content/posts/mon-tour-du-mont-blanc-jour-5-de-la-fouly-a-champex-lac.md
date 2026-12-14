@@ -13,7 +13,7 @@ draft: false
 
 ## Jour 5 — De La Fouly à Champex-Lac : une nuit glaciale et un corps épuisé
 
-## 13 octobre 2026 — Environ 14,6 km — D+ 475 m
+<p class="article-stage-meta">13 octobre 2026 — Environ 14,6 km — D+ 475 m</p>
 
 ![Granges anciennes en bois bordant une ruelle](/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/granges-traditionnelles-valais.webp "Le patrimoine rural du Valais.")
 
@@ -23,7 +23,7 @@ Pendant la nuit, les températures sont descendues sous zéro.
 
 Le gel s’est installé et, malgré mon équipement, je suis frigorifié dans ma tente.
 
-## Un café à quatre heures du matin pour essayer de me réchauffer
+### Un café à quatre heures du matin pour essayer de me réchauffer
 
 Je dors très peu.
 
@@ -35,7 +35,7 @@ Mais cette nuit-là, ces protections ne suffisent pas à m’assurer un sommeil 
 
 Au réveil, je suis fatigué et je sais que cette nouvelle journée risque d’être compliquée.
 
-## Les villages du Val Ferret suisse
+### Les villages du Val Ferret suisse
 
 Je reprends néanmoins mon itinéraire en direction de Champex-Lac.
 
@@ -47,7 +47,7 @@ Personnellement, ce n’est pas la portion qui m’a le plus marqué sur le plan
 
 Mais elle réserve tout de même de belles découvertes si l’on regarde de plus près.
 
-## Praz-de-Fort, mon coup de cœur de la journée
+### Praz-de-Fort, mon coup de cœur de la journée
 
 Parmi les villages traversés, Praz-de-Fort retient particulièrement mon attention.
 
@@ -57,7 +57,7 @@ C’est un village qui possède beaucoup de charme et qui mérite que l’on pre
 
 Cette découverte apporte une belle parenthèse à une journée physiquement difficile.
 
-## Une halte nécessaire à Champex-Lac
+### Une halte nécessaire à Champex-Lac
 
 Après la traversée des villages, je poursuis la montée vers Champex-Lac.
 

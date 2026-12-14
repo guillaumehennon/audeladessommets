@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { socialMetadata, absoluteUrl } from "./seo";
 import { siteSocialImage } from "./site";
+import { itinerairesStructuredData } from "./structured-data";
+import { generateSitemap } from "./sitemap";
 
 const options = {
   title: "Un carnet de montagne",
@@ -156,5 +158,57 @@ describe("socialMetadata", () => {
 
     expect(new Set(keys).size).toBe(keys.length);
     expect(meta).toHaveLength(14);
+  });
+});
+
+
+describe("Bibliothèque GPX", () => {
+  const url = absoluteUrl("/itineraires");
+  const description = "Bibliothèque des itinéraires GPX.";
+
+  it("génère une CollectionPage pour les itinéraires", () => {
+    const data = itinerairesStructuredData(description);
+
+    expect(data["@graph"]).toContainEqual(
+      expect.objectContaining({
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: "Les itinéraires",
+        description,
+      }),
+    );
+  });
+
+  it("génère le fil d’Ariane des itinéraires", () => {
+    const data = itinerairesStructuredData(description);
+
+    expect(data["@graph"]).toContainEqual(
+      expect.objectContaining({
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Accueil",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Les itinéraires",
+            item: url,
+          },
+        ],
+      }),
+    );
+  });
+
+  it("intègre les itinéraires une seule fois dans le sitemap", () => {
+    const xml = generateSitemap([]);
+    const entry = `<loc>${url}</loc>`;
+
+    expect(xml.split(entry)).toHaveLength(2);
   });
 });

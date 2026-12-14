@@ -83,7 +83,6 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 .hero > * { grid-area: 1 / 1; }
 .hero-image { width: 100%; height: 100%; object-fit: cover; object-position: 63% 55%; position: absolute; z-index: -2; }
 .hero { position: relative; }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #141b14c7, #16201858 48%, transparent 75%), linear-gradient(0deg, #131b17a1, transparent 26%); }
 .hero-inner { position: relative; display: flex; flex-direction: column; justify-content: center; padding-block: 68px 104px; }
 .section-label { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--intro-label-gap); color: var(--ochre); font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; line-height: 1.4; }
 .section-label::before { content: ''; width: 27px; height: 1px; flex: none; background: currentColor; }
@@ -185,7 +184,7 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
   padding: 9px 11px;
   background: #1e251e;
   color: var(--paper);
-  border: 1px solid #6b6e5a;
+  border: 1px solid #858875;
   font-family: inherit;
   font-size: 16px;
 }
@@ -215,7 +214,6 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 @media (max-width: 640px) {
   .hero { min-height: 575px; }
   .hero-image { object-position: 62% 50%; }
-  .hero::before { background: linear-gradient(90deg, #141b14a1, #16201842), linear-gradient(0deg, #131b1789, transparent 23%); }
   .hero h1 { font-size: clamp(62px, 13vw, 88px); }
   .hero-inner { padding-top: 48px; padding-bottom: 90px; }
   .wide-break { display: none; }
@@ -2657,3 +2655,472 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 }
 
 /* FIN CUSTOM 17 — PROFILS GPX */
+
+
+
+
+
+/* ======================================================
+   CUSTOM — FILM A LA UNE
+   ====================================================== */
+
+.featured-film-cover {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.featured-film-cover > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  z-index: -2;
+}
+
+
+
+.featured-film-status {
+  position: absolute;
+  top: clamp(12px, 3vw, 36px);
+  right: clamp(12px, 3vw, 36px);
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  background: rgba(37, 44, 35, .9);
+  color: var(--gold);
+  font-size: clamp(9px, 1.1vw, 13px);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.featured-film-overlay {
+  position: absolute;
+  left: clamp(16px, 4vw, 56px);
+  bottom: clamp(16px, 4vw, 56px);
+  max-width: 46%;
+  color: var(--paper);
+}
+
+.featured-film-overlay .micro,
+.featured-film-details .micro {
+  color: var(--gold);
+}
+
+.featured-film-overlay h3 {
+  margin: 12px 0;
+  color: var(--paper);
+  font-size: clamp(24px, 5vw, 72px);
+  line-height: .98;
+}
+
+.featured-film-overlay h3 em {
+  display: block;
+  margin-top: 12px;
+  color: var(--gold);
+  font-size: .48em;
+  line-height: 1.2;
+}
+
+.featured-film-stats,
+.featured-film-season {
+  margin: 10px 0 0;
+  color: var(--paper);
+  font-size: clamp(9px, 1.2vw, 14px);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.featured-film-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 26px;
+}
+
+.featured-film-description {
+  max-width: 680px;
+  margin: 12px 0 0;
+  color: #d4d4c3;
+  line-height: 1.7;
+}
+
+.featured-film-details .button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+  .featured-film-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .featured-film-overlay {
+    left: 12px;
+    bottom: 12px;
+    max-width: 48%;
+  }
+
+  .featured-film-overlay .micro {
+    font-size: 8px;
+  }
+
+  .featured-film-overlay h3 {
+    margin: 6px 0;
+    font-size: clamp(20px, 5.5vw, 34px);
+  }
+
+  .featured-film-overlay h3 em {
+    margin-top: 6px;
+  }
+
+  .featured-film-stats,
+  .featured-film-season {
+    margin-top: 5px;
+    font-size: 8px;
+  }
+
+  .featured-film-status {
+    padding: 5px 8px;
+  }
+}
+
+/* FIN CUSTOM — FILM A LA UNE */
+
+
+/* ======================================================
+   CUSTOM — INTERFACE DU FILM A LA UNE
+   ====================================================== */
+
+.featured-film-cover {
+  border-radius: 12px;
+}
+
+.featured-film-overlay {
+  bottom: clamp(72px, 8vw, 110px);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .85);
+}
+
+.featured-film-overlay h3 {
+  font-size: clamp(24px, 4vw, 58px);
+}
+
+.featured-film-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 52px;
+  border-radius: 13px;
+  background: rgba(27, 33, 27, .88);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  pointer-events: none;
+}
+
+.featured-film-play .icon {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.featured-film-controls {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 12px 20px;
+  background: rgba(15, 19, 15, .88);
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.featured-film-timeline {
+  position: relative;
+  height: 3px;
+  background: rgba(255, 255, 255, .35);
+  border-radius: 3px;
+}
+
+.featured-film-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.featured-film-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.featured-film-controls-row svg {
+  width: 18px;
+  height: 18px;
+}
+
+.featured-film-controls-status {
+  flex: 1;
+  text-align: center;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: 10px;
+}
+
+@media (max-width: 640px) {
+  .featured-film-cover {
+    border-radius: 8px;
+  }
+
+  .featured-film-overlay {
+    bottom: 46px;
+  }
+
+  .featured-film-overlay h3 {
+    font-size: clamp(18px, 5vw, 30px);
+  }
+
+  .featured-film-play {
+    width: 44px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .featured-film-play .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .featured-film-controls {
+    padding: 7px 10px;
+  }
+
+  .featured-film-controls-row {
+    margin-top: 6px;
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .featured-film-controls-row svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .featured-film-controls-status {
+    font-size: 8px;
+  }
+}
+
+/* FIN CUSTOM — INTERFACE DU FILM */
+
+
+/* ======================================================
+   CUSTOM — INFORMATIONS TECHNIQUES DES ETAPES
+   ====================================================== */
+
+.roadbook .article-content .article-stage-meta {
+  margin: -0.5em 0 1.8em;
+  color: var(--ochre);
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .035em;
+}
+
+/* FIN CUSTOM — INFORMATIONS DES ETAPES */
+
+
+/* ======================================================
+   CUSTOM — LISIBILITE DU HERO
+   ====================================================== */
+
+.hero-copy h1,
+.hero-copy > p,
+.hero-foot {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
+}
+
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(20, 27, 20, .35),
+      rgba(20, 27, 20, .12) 48%,
+      transparent 80%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(19, 27, 23, .20),
+      transparent 22%
+    );
+}
+
+@media (max-width: 640px) {
+  .hero::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(20, 27, 20, .28),
+        rgba(20, 27, 20, .08)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(19, 27, 23, .20),
+        transparent 22%
+      );
+  }
+}
+
+/* FIN CUSTOM — LISIBILITE DU HERO */
+
+
+/* ======================================================
+   CUSTOM — BIBLIOTHEQUE GPX
+   ====================================================== */
+
+.itineraires-page > .section-pad {
+  padding-top: 32px;
+}
+
+.itineraires-page .track-copy > h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.1;
+  margin-block: 8px 15px;
+}
+
+.itineraires-page .tracks-grid {
+  margin-top: 16px;
+  align-items: start;
+}
+
+.itinerary-stages-section {
+  margin-top: clamp(48px, 7vw, 90px);
+}
+
+.itinerary-stages-section > h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  margin-block: 12px;
+}
+
+.itinerary-stages-section > h2 em {
+  color: var(--ochre);
+}
+
+.itinerary-stages-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.itinerary-stage {
+  border: 1px solid var(--line);
+}
+
+.itinerary-stage > summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.itinerary-stage > summary::-webkit-details-marker {
+  display: none;
+}
+
+.itinerary-stage > summary::after {
+  content: "+";
+  font-size: 24px;
+  color: var(--ochre);
+  margin-left: auto;
+}
+
+.itinerary-stage[open] > summary::after {
+  content: "−";
+}
+
+.itinerary-stage > summary:hover {
+  background: var(--sand);
+}
+
+.itinerary-stage-number {
+  font-size: 28px;
+  color: var(--ochre);
+}
+
+.itinerary-stage-title {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.itinerary-stage-title strong {
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 500;
+}
+
+.itinerary-stage-content {
+  padding: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.itinerary-stage-content > .text-link {
+  display: inline-flex;
+  margin-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .itineraires-page > .section-pad {
+    padding-top: 20px;
+  }
+
+  .itinerary-stage > summary {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .itinerary-stage-number {
+    font-size: 23px;
+  }
+
+  .itinerary-stage-content {
+    padding: 14px;
+  }
+}
+
+/* FIN CUSTOM — BIBLIOTHEQUE GPX */
+
+
+/* Transparence commerciale du catalogue */
+.equipment-disclosure {
+  margin: 0;
+  padding-block: 16px;
+  border-top: 1px solid #c9c0ab;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}

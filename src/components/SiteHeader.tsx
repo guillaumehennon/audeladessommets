@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { sections } from "@/lib/roadbook";
 import SiteBrand from "@/components/SiteBrand";
@@ -6,6 +6,24 @@ import SiteIcon from "@/components/SiteIcon";
 
 export default function SiteHeader({ isHome = false }: { isHome?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
 
   function sectionHref(anchor: string) {
     return isHome ? `#${anchor}` : `/#${anchor}`;
@@ -18,6 +36,7 @@ export default function SiteHeader({ isHome = false }: { isHome?: boolean }) {
 
         <button
           type="button"
+          ref={menuToggleRef}
           className="menu-toggle"
           aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={menuOpen}
@@ -48,7 +67,16 @@ export default function SiteHeader({ isHome = false }: { isHome?: boolean }) {
             Les carnets
           </Link>
 
-          {sections.slice(1).map(([anchor, label]) => (
+          {sections.slice(1).map(([anchor, label]) =>
+            anchor === "traces" ? (
+              <Link
+                key={anchor}
+                to="/itineraires"
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            ) : (
             <a
               key={anchor}
               href={sectionHref(anchor)}

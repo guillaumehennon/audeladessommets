@@ -13,7 +13,7 @@ draft: false
 
 ## Jour 7 — De Trient à Chamonix : les chamois du col de Balme et les derniers kilomètres
 
-## 15 octobre 2026 — Environ 25,8 km — D+ 1 251 m
+<p class="article-stage-meta">15 octobre 2026 — Environ 25,8 km — D+ 1 251 m</p>
 
 ![Deux chamois sur un versant montagneux parsemé de neige](/img/articles/mon-tour-du-mont-blanc-jour-7-de-trient-a-chamonix/chamois-col-balme-automne.webp "Une rencontre privilégiée avec la faune alpine.")
 
@@ -33,7 +33,7 @@ Malgré les conditions météorologiques parfois difficiles et la fatigue accumu
 
 Mais l'aventure n'est pas encore terminée.
 
-## Une dernière ascension vers le col de Balme
+### Une dernière ascension vers le col de Balme
 
 La montée vers le col de Balme reste ardue et demande encore de beaux efforts avant de franchir la frontière pour retrouver la France.
 
@@ -45,7 +45,7 @@ Les sentiers deviennent de plus en plus enneigés et ma progression ralentit con
 
 Mais malgré ces conditions, cette ascension va m'offrir l'un des plus beaux moments de mon Tour du Mont-Blanc.
 
-## Une vingtaine de chamois dans leur milieu naturel
+### Une vingtaine de chamois dans leur milieu naturel
 
 Au cours de mon ascension, j'aperçois mes premiers chamois.
 
@@ -67,7 +67,7 @@ Ces rencontres avec la faune sauvage font partie des raisons pour lesquelles j'a
 
 **Cette vingtaine de chamois restera sans aucun doute l'un des souvenirs les plus marquants de mon premier Tour du Mont-Blanc.**
 
-## Le retour en France sous la neige
+### Le retour en France sous la neige
 
 Après avoir franchi le col de Balme, je bascule sur le versant français, en direction du village du Tour.
 
@@ -87,7 +87,7 @@ Au loin, j'aperçois progressivement la vallée de Chamonix, où se trouve ma de
 
 Mon objectif se rapproche.
 
-## Une pause à Argentière avant de rejoindre Chamonix
+### Une pause à Argentière avant de rejoindre Chamonix
 
 Je poursuis mon chemin jusqu'à Argentière, où je m'accorde une pause déjeuner bien méritée.
 
@@ -105,7 +105,7 @@ Je profite pleinement de ces derniers kilomètres, accompagné par les reliefs d
 
 Après sept journées de marche, je commence à réaliser que cette aventure touche véritablement à sa fin.
 
-## Chamonix : mon premier Tour du Mont-Blanc est terminé
+### Chamonix : mon premier Tour du Mont-Blanc est terminé
 
 Je rejoins finalement Chamonix dans une magnifique ambiance automnale.
 

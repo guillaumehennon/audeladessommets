@@ -26,6 +26,7 @@ export function generateSitemap(posts: readonly SitemapPost[]) {
 
   urls.set(canonicalUrl('/'), undefined)
   urls.set(canonicalUrl('/carnets'), undefined)
+  urls.set(canonicalUrl('/itineraires'), undefined)
 
   for (const post of posts) {
     if (post.draft) continue
