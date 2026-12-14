@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { sections } from "@/lib/roadbook";
 import SiteBrand from "@/components/SiteBrand";
 import SiteIcon from "@/components/SiteIcon";
+import { siteSocialLinks } from "@/lib/site";
 
 export default function SiteHeader({ isHome = false }: { isHome?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -94,6 +95,22 @@ export default function SiteHeader({ isHome = false }: { isHome?: boolean }) {
             Contact
             <SiteIcon name="arrow" />
           </a>
+
+          <div className="header-socials" role="group" aria-label="Réseaux sociaux">
+            {siteSocialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                className="header-social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Suivre Au-delà des sommets sur ${social.name} (nouvel onglet)`}
+                title={social.name}
+              >
+                <SiteIcon name={social.icon} />
+              </a>
+            ))}
+          </div>
         </nav>
       </div>
     </header>

@@ -130,8 +130,8 @@ function CarnetsPage() {
                       alt=""
                       width={featuredDimensions?.width ?? 1600}
                       height={featuredDimensions?.height ?? 900}
-                      maxWidth={1920}
-                      quality={85}
+                      maxWidth={1280}
+                      quality={75}
                       sizes="(max-width: 850px) 100vw, 65vw"
                       loading="eager"
                     />

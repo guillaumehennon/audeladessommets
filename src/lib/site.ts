@@ -31,3 +31,22 @@ export const siteSocialImage = {
   height: 630,
   type: "image/jpeg",
 };
+
+// Réseaux sociaux officiels
+export const siteSocialLinks = [
+  {
+    name: "Instagram",
+    icon: "instagram",
+    url: "https://www.instagram.com/guillaume_audeladessommets/",
+  },
+  {
+    name: "Facebook",
+    icon: "facebook",
+    url: "https://www.facebook.com/guillaume.hennon?locale=fr_FR",
+  },
+  {
+    name: "YouTube",
+    icon: "youtube",
+    url: "https://www.youtube.com/@audeladessommets",
+  },
+] as const;

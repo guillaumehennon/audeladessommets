@@ -6,7 +6,7 @@ import GpxTrack from "@/components/GpxTrack";
 import PhotoGallery from "@/components/PhotoGallery";
 import EquipmentList from "@/components/EquipmentList";
 import { canonicalLink, canonicalUrl, socialMetadata } from "@/lib/seo";
-import { siteTitle, siteDescription } from "@/lib/site";
+import { siteTitle, siteDescription, siteSocialLinks } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { homeStructuredData } from "@/lib/structured-data";
 import Icon from "@/components/SiteIcon";
@@ -79,7 +79,7 @@ function Roadbook() {
           width={2048}
           height={1536}
           maxWidth={1376}
-          quality={75}
+          quality={70}
           sizes="(max-width: 640px) 1030px, 100vw"
           loading="eager"
           fetchPriority="high"
@@ -234,7 +234,7 @@ function Roadbook() {
 
               <a
                 className="button button-gold"
-                href="https://www.youtube.com/@audeladessommets"
+                href={siteSocialLinks.find((social) => social.icon === "youtube")?.url}
                 target="_blank"
                 rel="noopener noreferrer"
               >

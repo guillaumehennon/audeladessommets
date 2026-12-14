@@ -21,8 +21,8 @@ export default function ArticleCard({ post }: { post: PostPreview }) {
               alt=""
               width={dimensions?.width ?? 800}
               height={dimensions?.height ?? 450}
-              maxWidth={1280}
-              quality={85}
+              maxWidth={960}
+              quality={70}
               sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
             />
           </div>

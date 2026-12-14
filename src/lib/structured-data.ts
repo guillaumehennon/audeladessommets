@@ -3,7 +3,7 @@
    Données structurées Schema.org / JSON-LD
    ================================================== */
 
-import { siteName, siteDescription, siteLanguage, siteAuthor } from '@/lib/site'
+import { siteName, siteDescription, siteLanguage, siteAuthor, siteSocialLinks } from '@/lib/site'
 
 import { absoluteUrl, canonicalUrl, postUrl } from '@/lib/seo'
 
@@ -29,6 +29,7 @@ export function personSchema() {
     '@id': authorId,
     name: siteAuthor,
     url: canonicalUrl('/'),
+    sameAs: siteSocialLinks.map((social) => social.url),
   }
 }
 
