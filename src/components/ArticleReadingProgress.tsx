@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import SiteIcon from "@/components/SiteIcon";
+import BackToTop from "@/components/BackToTop";
 
 // ======================================================
 // AU-DELÀ DES SOMMETS
@@ -8,7 +8,6 @@ import SiteIcon from "@/components/SiteIcon";
 
 export default function ArticleReadingProgress() {
     const [progress, setProgress] = useState(0);
-  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
     const article = document.querySelector(".article-page");
@@ -26,7 +25,6 @@ export default function ArticleReadingProgress() {
         : rect.top <= 0 ? 100 : 0;
 
             setProgress(value);
-      setShowBackToTop(window.scrollY > 600);
     }
 
     function scheduleUpdate() {
@@ -59,21 +57,7 @@ export default function ArticleReadingProgress() {
         />
       </div>
 
-      {showBackToTop && (
-        <button
-          type="button"
-          className="article-back-to-top"
-          aria-label="Retour en haut de la page"
-          onClick={() => window.scrollTo({
-            top: 0,
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? "instant"
-              : "smooth",
-          })}
-        >
-          <SiteIcon name="up" />
-        </button>
-      )}
+      <BackToTop />
     </>
   );
 }

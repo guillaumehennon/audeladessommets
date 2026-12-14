@@ -12,6 +12,7 @@ import { homeStructuredData } from "@/lib/structured-data";
 import Icon from "@/components/SiteIcon";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import BackToTop from "@/components/BackToTop";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { getImageDimensions } from "@/lib/images";
 
@@ -106,9 +107,9 @@ function Roadbook() {
               Randos, photographies et grands espaces.
               <br className="wide-break" /> Vivre l'instant présent.
             </p>
-            <a className="button button-gold" href="#videos">
+            <Link className="button button-gold" to="/carnets">
               Explorer le carnet <Icon name="arrow" />
-            </a>
+            </Link>
           </div>
           <div className="hero-foot">
             <a href="#a-propos">
@@ -417,6 +418,8 @@ function Roadbook() {
       </section>
 
       <SiteFooter />
+
+      <BackToTop />
 
       <dialog
         ref={dialog}
