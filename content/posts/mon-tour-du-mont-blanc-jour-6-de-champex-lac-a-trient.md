@@ -15,6 +15,13 @@ draft: false
 
 <p class="article-stage-meta">14 octobre 2026 — Environ 18,1 km — D+ 758 m</p>
 
+> **Retrouvez cette étape en vidéo**
+>
+> Revivez cette journée de randonnée au cœur des Alpes dans mon documentaire consacré au Tour du Mont-Blanc en automne.
+>
+> [▶ Regarder le jour 6 du Tour du Mont-Blanc — 31:07](https://youtu.be/FpcTCIF9QDg?t=1867)
+
+
 ![Piste d’altitude bordée de neige sous un ciel bleu](/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/sentier-enneige-col-balme.webp "Les conditions automnales en altitude.")
 
 Le ciel est parfaitement bleu et le soleil est enfin de retour.

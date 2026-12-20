@@ -282,5 +282,13 @@
   "/img/van.webp": {
     "width": 1264,
     "height": 848
+  },
+  "/img/videos/tour-du-mont-blanc-automne-2026.png": {
+    "width": 1280,
+    "height": 720
+  },
+  "/img/videos/tour-du-mont-blanc-automne-2026.webp": {
+    "width": 1280,
+    "height": 720
   }
 }

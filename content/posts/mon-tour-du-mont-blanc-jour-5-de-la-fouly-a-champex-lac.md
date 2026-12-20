@@ -15,6 +15,13 @@ draft: false
 
 <p class="article-stage-meta">13 octobre 2026 — Environ 14,6 km — D+ 475 m</p>
 
+> **Retrouvez cette étape en vidéo**
+>
+> Revivez cette journée de randonnée au cœur des Alpes dans mon documentaire consacré au Tour du Mont-Blanc en automne.
+>
+> [▶ Regarder le jour 5 du Tour du Mont-Blanc — 26:39](https://youtu.be/FpcTCIF9QDg?t=1599)
+
+
 ![Granges anciennes en bois bordant une ruelle](/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/granges-traditionnelles-valais.webp "Le patrimoine rural du Valais.")
 
 Cette cinquième journée commence bien avant le lever du soleil.

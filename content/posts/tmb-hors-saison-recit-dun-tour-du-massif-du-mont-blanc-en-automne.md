@@ -27,6 +27,16 @@ J'ai volontairement choisi cette période où les sentiers retrouvent leur tranq
 
 Dans cet article, je vous partage mon expérience du **Tour du Mont-Blanc en automne** : mon itinéraire, mon équipement, les conditions météorologiques rencontrées, mes nuits en bivouac et les enseignements que je retiens de cette première aventure autour du massif.
 
+## Le Tour du Mont-Blanc en automne : le documentaire
+
+Découvrez cette aventure en images à travers mon documentaire immersif de 47 minutes, filmé en solitaire au cœur des Alpes.
+
+Sept jours de randonnée, 167 kilomètres, trois pays traversés, entre bivouacs, refuges non gardés et paysages automnaux.
+
+[![Tour du Mont-Blanc en 7 jours en solitaire et en automne — Documentaire 4K](/img/videos/tour-du-mont-blanc-automne-2026.webp)](https://youtu.be/FpcTCIF9QDg)
+
+[▶ Regarder le documentaire complet sur YouTube](https://youtu.be/FpcTCIF9QDg)
+
 ## Mon Tour du Mont-Blanc en octobre : les chiffres clés
 
 Avant de revenir plus en détail sur cette expérience, voici un aperçu de mon parcours et quelques chiffres qui permettent de mieux comprendre l'ampleur de cette aventure.

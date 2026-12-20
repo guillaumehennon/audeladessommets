@@ -6,7 +6,7 @@ import GpxTrack from "@/components/GpxTrack";
 import PhotoGallery from "@/components/PhotoGallery";
 import EquipmentList from "@/components/EquipmentList";
 import { canonicalLink, canonicalUrl, socialMetadata } from "@/lib/seo";
-import { siteTitle, siteDescription, siteSocialLinks } from "@/lib/site";
+import { siteTitle, siteDescription } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { homeStructuredData } from "@/lib/structured-data";
 import Icon from "@/components/SiteIcon";
@@ -14,7 +14,6 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BackToTop from "@/components/BackToTop";
 import ResponsiveImage from "@/components/ResponsiveImage";
-import { getImageDimensions } from "@/lib/images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -173,72 +172,54 @@ function Roadbook() {
             <p>Des aventures à vivre en images, entre montagne et vie nomade.</p>
           </div>
           <article className="featured-film">
-            <div className="featured-film-cover">
+            <a
+              className="featured-film-cover"
+              href="https://youtu.be/FpcTCIF9QDg"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Regarder le documentaire Tour du Mont-Blanc en solitaire et en automne sur YouTube"
+              style={{ display: "block", aspectRatio: "16 / 9" }}
+            >
               <ResponsiveImage
-                src="/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp"
-                alt="Guillaume au départ du Tour du Mont-Blanc sous l’arche des Houches"
-                width={getImageDimensions("/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp")?.width}
-                height={getImageDimensions("/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/depart-tour-mont-blanc-les-houches.webp")?.height}
-                maxWidth={1920}
-                quality={80}
+                src="/img/videos/tour-du-mont-blanc-automne-2026.webp"
+                alt="Tour du Mont-Blanc en 7 jours en solitaire à l’automne 2026, documentaire de randonnée dans les Alpes"
+                width={1280}
+                height={720}
+                maxWidth={1280}
+                quality={90}
                 sizes="(max-width: 640px) 90vw, (max-width: 1400px) 89vw, 1232px"
                 loading="lazy"
               />
 
-              <span className="featured-film-status" lang="en">
-                Coming soon
+              <span className="featured-film-status">
+                Documentaire 4K · 47 min
               </span>
-
-              <div className="featured-film-overlay">
-                <p className="micro">Un film Au-delà des sommets</p>
-                <h3>
-                  Tour du<br />
-                  Mont-Blanc
-                  <em>L’aventure hors saison.</em>
-                </h3>
-                <p className="featured-film-stats">
-                  7 jours · 167 km · 3 pays
-                </p>
-                <p className="featured-film-season">Automne 2026</p>
-              </div>
 
               <span className="featured-film-play" aria-hidden="true">
                 <Icon name="play" />
               </span>
-
-              <div className="featured-film-controls" aria-hidden="true">
-                <div className="featured-film-timeline" />
-                <div className="featured-film-controls-row">
-                  <Icon name="play" />
-                  <span>0:00 / --:--</span>
-                  <span className="featured-film-controls-status">
-                    Prochainement
-                  </span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                    <path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6" />
-                  </svg>
-                </div>
-              </div>
-            </div>
+            </a>
 
             <div className="featured-film-details">
               <div>
                 <p className="micro">01 / Documentaire d’aventure</p>
+                <h3>Tour du Mont-Blanc en solitaire et en automne</h3>
                 <p className="featured-film-description">
-                  Sept jours en autonomie autour du massif du Mont-Blanc.
-                  Entre bivouacs, couleurs automnales et premiers paysages
-                  enneigés, découvrez prochainement cette aventure
-                  hors saison sur YouTube.
+                  Sept jours de randonnée en solitaire et en quasi-autonomie,
+                  167 kilomètres et 8 724 mètres de dénivelé positif à travers
+                  la France, l’Italie et la Suisse. Entre bivouacs, refuges
+                  non gardés, couleurs automnales et sommets enneigés,
+                  vivez une aventure immersive au cœur des Alpes.
                 </p>
               </div>
 
               <a
                 className="button button-gold"
-                href={siteSocialLinks.find((social) => social.icon === "youtube")?.url}
+                href="https://youtu.be/FpcTCIF9QDg"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                S’abonner à ma chaîne YouTube <Icon name="arrow" />
+                Regarder le documentaire <Icon name="arrow" />
               </a>
             </div>
           </article>

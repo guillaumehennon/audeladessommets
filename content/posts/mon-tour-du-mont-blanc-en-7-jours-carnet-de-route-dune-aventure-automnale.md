@@ -13,6 +13,13 @@ draft: false
 
 ## 7 jours, 167 kilomètres et 8 724 mètres de dénivelé positif cumulé.
 
+> **Retrouvez cette étape en vidéo**
+>
+> Revivez cette journée de randonnée au cœur des Alpes dans mon documentaire consacré au Tour du Mont-Blanc en automne.
+>
+> [▶ Regarder le jour 1 du Tour du Mont-Blanc — 02:17](https://youtu.be/FpcTCIF9QDg?t=137)
+
+
 Il y a des aventures que l'on prépare pendant des semaines, parfois des mois. On étudie les itinéraires, on vérifie son équipement, on imagine les paysages que l'on va découvrir et les difficultés auxquelles on pourrait être confronté.
 
 Et puis arrive enfin le jour du départ.

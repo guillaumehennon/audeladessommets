@@ -15,6 +15,13 @@ draft: false
 
 <p class="article-stage-meta">12 octobre 2026 — Environ 21,6 km — D+ 881 m</p>
 
+> **Retrouvez cette étape en vidéo**
+>
+> Revivez cette journée de randonnée au cœur des Alpes dans mon documentaire consacré au Tour du Mont-Blanc en automne.
+>
+> [▶ Regarder le jour 4 du Tour du Mont-Blanc — 19:53](https://youtu.be/FpcTCIF9QDg?t=1193)
+
+
 ![Sentier longeant un torrent au milieu des paysages automnaux du versant italien](/img/articles/mon-tour-du-mont-blanc-jour-4-du-refuge-walter-bonatti-a-la-fouly/torrent-sentier-val-ferret-automne.webp "Les couleurs de l’automne sur les sentiers du Val Ferret.")
 
 Après une bonne nuit au refuge Walter Bonatti, je me réveille dans une atmosphère particulièrement froide.

@@ -15,6 +15,13 @@ draft: false
 
 <p class="article-stage-meta">15 octobre 2026 — Environ 25,8 km — D+ 1 251 m</p>
 
+> **Retrouvez cette étape en vidéo**
+>
+> Revivez cette journée de randonnée au cœur des Alpes dans mon documentaire consacré au Tour du Mont-Blanc en automne.
+>
+> [▶ Regarder le jour 7 du Tour du Mont-Blanc — 39:31](https://youtu.be/FpcTCIF9QDg?t=2371)
+
+
 ![Deux chamois sur un versant montagneux parsemé de neige](/img/articles/mon-tour-du-mont-blanc-jour-7-de-trient-a-chamonix/chamois-col-balme-automne.webp "Une rencontre privilégiée avec la faune alpine.")
 
 Pour cette dernière journée, je décide de prendre mon temps.

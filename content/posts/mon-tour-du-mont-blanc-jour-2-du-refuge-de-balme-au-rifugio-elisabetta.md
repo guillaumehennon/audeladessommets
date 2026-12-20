@@ -15,6 +15,13 @@ draft: false
 
 <p class="article-stage-meta">10 octobre 2026 — Environ 26,5 km — D+ 1 847 m</p>
 
+> **Retrouvez cette étape en vidéo**
+>
+> Revivez cette journée de randonnée au cœur des Alpes dans mon documentaire consacré au Tour du Mont-Blanc en automne.
+>
+> [▶ Regarder le jour 2 du Tour du Mont-Blanc — 07:01](https://youtu.be/FpcTCIF9QDg?t=421)
+
+
 ![Sommets et forêt se reflétant dans une eau calme](/img/articles/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne/reflet-montagnes-lac-combal.webp "Les reflets du Val Veny.")
 
 Cette deuxième journée commence sous une météo peu engageante. La pluie s'est invitée au réveil et les conditions restent humides pendant une bonne partie de la matinée.

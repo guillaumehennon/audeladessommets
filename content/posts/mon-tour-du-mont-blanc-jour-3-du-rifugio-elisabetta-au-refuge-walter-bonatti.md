@@ -15,6 +15,13 @@ draft: false
 
 <p class="article-stage-meta">11 octobre 2026 — Environ 29,7 km — D+ 1 532 m</p>
 
+> **Retrouvez cette étape en vidéo**
+>
+> Revivez cette journée de randonnée au cœur des Alpes dans mon documentaire consacré au Tour du Mont-Blanc en automne.
+>
+> [▶ Regarder le jour 3 du Tour du Mont-Blanc — 13:05](https://youtu.be/FpcTCIF9QDg?t=785)
+
+
 ![Refuge en pierre face aux sommets rocheux et aux glaciers du massif du Mont-Blanc](/img/articles/mon-tour-du-mont-blanc-jour-3-du-rifugio-elisabetta-au-refuge-walter-bonatti/refuge-walter-bonatti-val-ferret.webp "Le refuge Walter Bonatti face à l’immensité du massif.")
 
 Au matin de cette troisième journée, les premiers signes de fatigue commencent sérieusement à se faire sentir.
