@@ -320,7 +320,7 @@ Pour cette itinérance de sept jours, j'avais choisi de partir avec un sac à do
 | Sur-sac de bivouac  | Bivy Bag Asphalt                  |
 | Oreiller            | Cocoon Air-Core Pillow Microlight |
 | Lampe frontale      | Petzl Actik Core                  |
-| Réchaud             | Elementerre                       |
+| Réchaud | Primus Express Stove with Piezo |
 | Cartouche de gaz    | Primus Power Gas 230 g            |
 | Popote              | Primus Litech Trek Kettle         |
 
@@ -337,6 +337,8 @@ Parmi eux, une [**couverture de survie thermique d'urgence**](https://zonesurvie
 L’objectif n’est pas de surcharger votre sac à dos, mais d’anticiper une éventuelle dégradation des conditions météorologiques ou une situation d’urgence, en complément d’un équipement de bivouac adapté aux températures automnales.
 
 Concernant mon matériel pour filmer cette aventure. J'ai emporté mon équipement vidéo, notamment une GoPro, un iPhone 16 Pro Max, une batterie externe Ugreen de 20 000 mAh et ma montre Suunto Vertical 2. Cela représentait du poids supplémentaire, mais je souhaitais conserver des images de cette aventure pour les partager sur Au-delà des Sommets et ma chaîne YouTube.
+
+Pour découvrir l’ensemble de mon équipement, les raisons de mes choix et mon retour d’expérience, consultez ma [liste complète de matériel pour le Tour du Mont-Blanc en automne](/posts/liste-materiel-tour-du-mont-blanc-automne). Vous y retrouverez également ma checklist PDF imprimable.
 
 ## L'alimentation et le ravitaillement pendant mon TMB
 

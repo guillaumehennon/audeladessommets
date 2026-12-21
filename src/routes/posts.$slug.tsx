@@ -95,7 +95,7 @@ function RouteComponent() {
 
       <ArticleReadingProgress key={`progress-${post.slug}`} />
 
-      <article className="article-page">
+      <article className={`article-page${post.slug === "liste-materiel-tour-du-mont-blanc-automne" ? " article-page--tmb-equipment" : ""}`}>
         <div className="frame">
           {/* Fil d'Ariane */}
 

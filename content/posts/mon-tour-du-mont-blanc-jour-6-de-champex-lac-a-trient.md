@@ -101,6 +101,8 @@ file: tour-du-mont-blanc-etape-06
 
 ## Continuer le Tour du Mont-Blanc
 
+Vous préparez votre propre itinérance ? Retrouvez ma [liste de matériel pour le Tour du Mont-Blanc en automne](/posts/liste-materiel-tour-du-mont-blanc-automne), mon retour d’expérience et la checklist PDF à télécharger.
+
 [Lire le récit complet de mon Tour du Mont-Blanc en octobre](/posts/tmb-hors-saison-recit-dun-tour-du-massif-du-mont-blanc-en-automne).
 
 [Étape précédente : jour 5](/posts/mon-tour-du-mont-blanc-jour-5-de-la-fouly-a-champex-lac).

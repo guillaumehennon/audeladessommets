@@ -522,8 +522,8 @@ const equipmentCatalog: EquipmentGroup[] = [
         "name": "Caméra embarquée",
         "family": "Prise de vue",
         "brand": "GoPro",
-        "model": "Mission ONE Pro",
-        "manufacturerUrl": "https://gopro.com/fr/fr/"
+        "model": "MISSION 1 PRO",
+        "manufacturerUrl": "https://gopro.com/fr/fr/shop/learn-cameras/mission-1"
       },
       {
         "id": "gopro-perche",
@@ -628,8 +628,8 @@ const equipmentCatalog: EquipmentGroup[] = [
         "name": "Matelas de sol",
         "family": "Bivouac et couchage",
         "brand": "Sea to Summit",
-        "model": "Ultralight",
-        "manufacturerUrl": "https://seatosummit.eu/fr-fr/"
+        "model": "UltraLight XR — Large, Arrowwood",
+        "manufacturerUrl": "https://seatosummit.eu/fr-fr/products/ultralight-xr-insulated-air-sleeping-pad"
       },
       {
         "id": "millet-sulens",
@@ -692,8 +692,8 @@ const equipmentCatalog: EquipmentGroup[] = [
         "name": "Tasse pliable",
         "family": "Cuisine",
         "brand": "Sea to Summit",
-        "model": "Detour Stainless",
-        "manufacturerUrl": "https://seatosummit.eu/fr-fr/"
+        "model": "Detour Stainless Steel Collapsible Mug",
+        "manufacturerUrl": "https://seatosummit.eu/en-fr/products/detour-collapsible-mug"
       },
       {
         "id": "frontier-pour-over",

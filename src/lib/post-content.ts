@@ -324,7 +324,14 @@ export function renderArticleMarkdown(content: string) {
 
         if (headers.join("|") === "jour|étape|distance|d+") {
           tableClass += " article-table-itinerary";
-        } else if (headers.join("|") === "matériel|modèle") {
+        } else if (
+          [
+            "matériel|modèle",
+            "produit|quantité",
+            "caractéristique|mon tour du mont-blanc",
+            "contenance|utilisation",
+          ].includes(headers.join("|"))
+        ) {
           tableClass += " article-table-equipment";
         }
 
@@ -477,8 +484,10 @@ export function renderArticleMarkdown(content: string) {
     ],
             allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
+      a: [...(sanitizeHtml.defaults.allowedAttributes.a ?? []), "download"],
       img: ["src", "alt", "title", "width", "height"],
       figure: ["class"],
+      div: ["class"],
       table: ["class"],
       tr: ["class"],
       code: ["class"],
@@ -487,6 +496,12 @@ export function renderArticleMarkdown(content: string) {
     },
     allowedClasses: {
       figure: ["article-figure"],
+      div: [
+        "article-gear-card",
+        "article-gear-media",
+        "article-gear-copy",
+        "article-download-card",
+      ],
       table: [
         "article-table",
         "article-table-itinerary",
