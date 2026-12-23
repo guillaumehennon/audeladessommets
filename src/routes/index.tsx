@@ -253,7 +253,41 @@ function Roadbook() {
             </p>
           </div>
 
-          <EquipmentList />
+          <div className="gear-resources">
+            <aside
+              className="gear-checklist-card"
+              aria-labelledby="gear-checklist-title"
+            >
+              <span className="gear-checklist-label">
+                Ressource gratuite
+              </span>
+
+              <h3 id="gear-checklist-title">
+                Ma checklist matériel — Tour du Mont-Blanc
+              </h3>
+
+              <p>
+                Préparez votre prochaine itinérance avec la liste
+                complète du matériel qui m’a accompagné durant
+                mes sept jours d’autonomie autour du Mont-Blanc
+                en automne.
+              </p>
+
+              <p className="gear-checklist-meta">
+                PDF · 3 pages A4 · 90 références · Imprimable
+              </p>
+
+              <a
+                className="gear-checklist-button"
+                href="/documents/checklist-materiel-tour-du-mont-blanc-automne-2026.pdf"
+                download="checklist-materiel-tour-du-mont-blanc-automne-2026.pdf"
+              >
+                Télécharger la checklist PDF
+              </a>
+            </aside>
+
+            <EquipmentList />
+          </div>
         </div>
       </section>
 

@@ -3367,3 +3367,77 @@ body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans
 .article-content .article-download-card p:last-child {
   margin-bottom: 0;
 }
+
+
+/* =====================================
+   ACCUEIL — CHECKLIST MATÉRIEL TMB
+   ===================================== */
+
+.gear-resources {
+  min-width: 0;
+}
+
+.gear-checklist-card {
+  margin-bottom: 32px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.gear-checklist-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #795422;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.gear-checklist-card h3 {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-size: clamp(23px, 3vw, 30px);
+  line-height: 1.25;
+}
+
+.gear-checklist-card p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.gear-checklist-card .gear-checklist-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gear-checklist-button {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  background: #795422;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.gear-checklist-button:hover {
+  background: #5e401b;
+  color: #fff;
+}
+
+.gear-checklist-button:focus-visible {
+  outline: 2px solid #795422;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .gear-checklist-button {
+    display: block;
+    width: 100%;
+  }
+}
